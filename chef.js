@@ -521,7 +521,7 @@
       var top = $('cvChef').scrollTop; paint(); $('cvChef').scrollTop = top;
       if (rest.length) { var note = document.createElement('p'); note.className = 'ah-closed'; note.textContent = X('Falta elegir opciones: toca «Añadir» en lo que queda.', 'Some items need options: tap “Add” on what is left.'); var l = $('cvChefBody').querySelector('.ah-list'); if (l) l.parentNode.insertBefore(note, l); }
     }
-    function open() { st.result = null; added = {}; paint(); var d = $('cvChef'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); fit(); }
+    function open() { st.result = null; added = {}; paint(); var d = $('cvChef'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); var bx = d.firstElementChild; bx.setAttribute('tabindex', '-1'); try { bx.focus({ preventScroll: true }); } catch (e) {} fit(); }
     function close() { var d = $('cvChef'); if (d.close) d.close(); else d.removeAttribute('open'); }
     function run(again) {
       var ta = $('cvChefText'); if (ta) st.text = ta.value;

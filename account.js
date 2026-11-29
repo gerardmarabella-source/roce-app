@@ -311,7 +311,7 @@
         el.innerHTML = rows.map(function (o) {
           var items = (o.app_order_items || []).map(function (l) { return l.qty + '× ' + esc(l.name) + (l.variant ? ' (' + esc(l.variant) + ')' : ''); }).join(', ');
           var rf = Number(o.refunded_cents || 0), st = o.payment_status === 'refunded' ? t('o_refunded') : (rf > 0 ? t('o_refunded_part') + ' ' + money(rf) : (o.payment_status === 'table' ? t('o_paytable') : (t('o_st_' + o.status) || o.status)));
-          var where = o.mode === 'mesa' ? t('o_mesa') + ' ' + esc(o.table_name || '') : t('o_pick') + (o.pickup_at ? ' · ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(o.pickup_at)) : '');
+          var where = o.mode === 'mesa' ? t('o_mesa') + ' ' + esc(o.table_name || '') : t('o_pick') + (o.pickup_at ? ' · ' + new Intl.DateTimeFormat(L() === 'en' ? 'en-GB' : 'es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(o.pickup_at)) : '');
           var chip = o.payment_status === 'refunded' || rf > 0 ? ' is-ref' : (o.payment_status === 'table' ? ' is-table' : '');
           return '<div class="ap-order"><p class="ap-order-top"><b>' + esc(o.ref) + '</b><span>' + money(o.total_cents) + '</span></p><p class="ap-meta">' + esc(fmt.format(new Date(o.paid_at || o.created_at))) + ' · ' + where + '</p><p class="ap-chips"><span class="ap-chip' + chip + '">' + esc(st) + '</span></p><p class="ap-order-items">' + items + '</p><p class="ap-order-help"><span>' + esc(t('help_order')) + ':</span> ' + helpLinks(o.ref) + '</p></div>';
         }).join('') + helpBlock();
@@ -405,15 +405,16 @@
     return /^https:\/\/[a-z0-9.-]+\.googleusercontent\.com\//i.test(u) ? u : '';
   }
   function paintEntry() {
-    var label = S ? t('acct') + ((profile && profile.name) ? ' · ' + profile.name : '') : t('login');
+    var inAcct = !!(S && !S.anon);   /* pedir sin cuenta no es tener la sesión iniciada: el icono lleva a «Inicia sesión» */
+    var label = inAcct ? t('acct') + ((profile && profile.name) ? ' · ' + profile.name : '') : t('login');
     var h = document.getElementById('apHdrAcct');
     if (h) {
-      var ini = S && profile && profile.name ? String(profile.name).trim().charAt(0).toUpperCase() : '';
-      var photo = S && !S.anon ? ((profile && profile.avatar) || googlePhoto()) : '';
-      if (!ini && S && S.user && S.user.email) ini = S.user.email.charAt(0).toUpperCase();
+      var ini = inAcct && profile && profile.name ? String(profile.name).trim().charAt(0).toUpperCase() : '';
+      var photo = inAcct ? ((profile && profile.avatar) || googlePhoto()) : '';
+      if (!ini && inAcct && S.user && S.user.email) ini = S.user.email.charAt(0).toUpperCase();
       var plain = ini ? '<i class="ap-ini">' + esc(ini) + '</i>' : ICON_USER;
       h.innerHTML = photo ? '<i class="ap-ini has-img"><img src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer"></i>' : plain;
-      var im = h.querySelector('img'); if (im) im.addEventListener('error', function () { h.innerHTML = plain; h.classList.remove('has-photo'); }); h.setAttribute('aria-label', label); h.title = label; h.hidden = !!(S && S.anon);   /* el icono del perfil solo existe con cuenta: quien pide como invitado no lo ve */ h.classList.toggle('is-in', !!S); h.classList.toggle('has-photo', !!photo);
+      var im = h.querySelector('img'); if (im) im.addEventListener('error', function () { h.innerHTML = plain; h.classList.remove('has-photo'); }); h.setAttribute('aria-label', label); h.title = label; h.hidden = false; h.classList.toggle('is-in', inAcct); h.classList.toggle('has-photo', !!photo);
     }
   }
   function ensureEntry() {
@@ -427,7 +428,7 @@
   ensureEntry();
 
   /* ── API pública para el resto de la app ── */
-  function open() { if (S) { viewAccount(); getProfile().then(viewAccount).catch(function () {}); } else { state.emailStep = false; viewLogin(); } }
+  function open() { if (S && !S.anon) { viewAccount(); getProfile().then(viewAccount).catch(function () {}); } else { after = null; state.emailStep = false; viewLogin(); } }
   function requireLogin(cb) {
     session().then(function (s) {
       if (!s) { after = cb; state.email = ''; state.emailStep = false; viewLogin(); return; }

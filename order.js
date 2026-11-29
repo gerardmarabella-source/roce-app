@@ -5,21 +5,21 @@
   var D = window.CARTA, LS = 'roce_app_v1';
   var UI = {
     es: { mesa: 'A mesa', mesa_s: 'Te lo llevamos', recoger: 'Recoger', recoger_s: 'Pasa a por él', mesa_n: 'Escanea el QR de tu mesa', where: 'Mesa', pick: 'Recoger', view: 'Ver pedido', your: 'Tu pedido', how: '¿Cómo lo quieres?',
-      choose: 'Elige', srv_h: 'Cómo lo quieres', srv_copa: 'Copa', srv_shot: 'Chupito', pick_mix: 'Elige la mezcla', pick_h: 'Elige {n} sabores', pick_left: 'Faltan {k}', extras: 'Extras', note: 'Nota para cocina', note_ph: 'Alguna alergia o petición especial…', note_bar: 'Nota para barra', add: 'Añadir', off: 'No disponible', close: 'Cerrar', total: 'Total', pay: 'Pagar', soon: 'El pago llega en el siguiente paso.', empty: 'Todavía no has añadido nada.',
-      st_cart: 'Pedido', st_pay: 'Pago', st_conf: 'Confirmar', next: 'Continuar', back: 'Volver', pay_h: 'Pago', pay_terms: 'Al pedir aceptas los', pay_terms_a: 'términos y condiciones', pm_only_card: 'El pago en efectivo está disponible si pides desde tu mesa: escanea el QR de la mesa.', pm_big: 'Para pedidos de más de 150 € paga con tarjeta.', sum_h: 'Resumen', added: 'Añadido', undo: 'Deshacer', al_h: 'Alérgenos', paying: 'Preparando el pago…', pm_h: 'Cómo quieres pagar', pm_card: 'Tarjeta', pm_card_s: 'Pagas ahora, al instante', pm_table: 'Pagar en mesa', pm_table_s: 'Te cobra un camarero (efectivo o tarjeta)', pay_table: 'Enviar a cocina', rm: 'Quitar', cf_h: 'Confirma tu pedido', cf_p: 'Si te has equivocado, cancela ahora. Si no, se envía solo.', cf_card: 'Te llevamos al pago en', cf_tbl: 'Lo enviamos a cocina en', cf_no: 'Cancelar', cf_ok: 'Confirmar ahora', cf_s: 's', keep: 'Añadir más', paying_t: 'Enviando tu pedido…', ok_h_t: '¡Pedido enviado!', ok_p_t: 'Tu pedido ya está en cocina.', ok_s_sent: 'Enviado', ok_s_table_pay: 'En tu mesa y te cobramos', ok_total_t: 'A pagar en mesa', ok_pay_t: 'Un camarero te cobrará cuando te lo sirva. Puedes pagar en efectivo o con tarjeta.', e_pt_off: 'El pago en mesa no está disponible ahora. Paga con tarjeta.', e_pt_big: 'Para pedidos de más de 150 € el pago es con tarjeta.', e_pt_many: 'Ya tienes varios pedidos pendientes de cobro en esta mesa. Avisa a un camarero.', ok_h: '¡Pedido recibido!', ok_p: 'Tu pedido ya está en cocina.', ok_thanks: 'Gracias', ok_when: 'Hora', ok_total: 'Total', ok_s_paid: 'Pagado', ok_s_kitchen: 'En cocina', ok_s_table: 'En tu mesa', ok_s_pick: 'Listo para recoger', ok_mail: 'Te hemos enviado el resumen a', ok_help: '¿Algún problema con tu pedido?', ok_wa: 'Escríbenos por WhatsApp', ok_orders: 'Mis pedidos', ok_back: 'Volver a la carta', ok_wait: 'Estamos confirmando tu pago…', ok_ref: 'Pedido', ok_table: 'Te lo llevamos a la mesa', ok_pick: 'Pasa a recogerlo cuando te avisemos', ko_h: 'Pago no completado', ko_p: 'No se ha cobrado nada. Tu pedido sigue en el carrito para que lo intentes de nuevo.',
-      e_closed: 'ya no está disponible ahora:', wl_h: '¿Cómo lo quieres?', wl_seat: 'Estoy en el local', wl_seat_s: 'Escanea el QR de tu mesa y te lo llevamos', wl_pick: 'Para recoger', wl_pick_s: 'Pídelo ahora y pásate a por ello', wl_skip: 'Solo quiero ver la carta', wl_open: 'Pedidos de 9:00 a 20:00', wl_nobrunch: 'El brunch ha terminado. Café, zumos y bebidas hasta las 20:00.', wl_change: 'Cambiar', pick_h: '¿Cuándo lo recoges?', pick_asap: 'Lo antes posible', pick_at: 'Recoger a las', pick_now: 'Recoger cuanto antes', pick_lim: 'La comida de brunch se recoge como muy tarde a las', e_pickup: 'Esa hora de recogida ya no está disponible. Elige otra.', e_unav: 'no está disponible:', e_table: 'No reconocemos esta mesa. Escanea de nuevo el QR de tu mesa o elige recoger.', e_pend: 'Tienes demasiados pedidos sin pagar. Espera unos minutos.', e_gen: 'No hemos podido preparar el pago. Inténtalo de nuevo.', e_net: 'Sin conexión. Inténtalo de nuevo.', e_dis: 'El pago online no está disponible ahora mismo. Pide en barra, por favor.',
+      choose: 'Elige', srv_h: 'Cómo lo quieres', srv_copa: 'Copa', srv_shot: 'Chupito', pick_mix: 'Elige la mezcla', pick_h: 'Elige {n} sabores', pick_left: 'Faltan {k}', extras: 'Extras', note: 'Nota para cocina', note_ph: 'Alguna alergia o petición especial…', note_bar: 'Nota para barra', add: 'Añadir', off: 'No disponible', close: 'Cerrar', pay: 'Pagar', soon: 'El pago llega en el siguiente paso.', empty: 'Todavía no has añadido nada.',
+      pay_terms: 'Al pedir aceptas los', pay_terms_a: 'términos y condiciones', pm_big: 'Para pedidos de más de 150 € paga con tarjeta.', sum_h: 'Resumen', added: 'Añadido', undo: 'Deshacer', al_h: 'Alérgenos', paying: 'Preparando el pago…', pm_card: 'Tarjeta', pm_card_s: 'Pagas ahora, al instante', pm_table: 'Pagar en mesa', pm_table_s: 'Te cobra un camarero (efectivo o tarjeta)', rm: 'Quitar', paying_t: 'Enviando tu pedido…', ok_h_t: '¡Pedido enviado!', ok_p_t: 'Tu pedido ya está en cocina.', ok_s_sent: 'Enviado', ok_s_table_pay: 'En tu mesa y te cobramos', ok_total_t: 'A pagar en mesa', ok_pay_t: 'Un camarero te cobrará cuando te lo sirva. Puedes pagar en efectivo o con tarjeta.', e_pt_off: 'El pago en mesa no está disponible ahora. Paga con tarjeta.', e_pt_big: 'Para pedidos de más de 150 € el pago es con tarjeta.', e_pt_many: 'Ya tienes varios pedidos pendientes de cobro en esta mesa. Avisa a un camarero.', ok_h: '¡Pedido recibido!', ok_p: 'Tu pedido ya está en cocina.', ok_thanks: 'Gracias', ok_when: 'Hora', ok_total: 'Total', ok_s_paid: 'Pagado', ok_s_kitchen: 'En cocina', ok_s_table: 'En tu mesa', ok_s_pick: 'Listo para recoger', ok_mail: 'Te hemos enviado el resumen a', ok_help: '¿Algún problema con tu pedido?', ok_wa: 'Escríbenos por WhatsApp', ok_orders: 'Mis pedidos', ok_back: 'Volver a la carta', ok_wait: 'Estamos confirmando tu pago…', ok_ref: 'Pedido', ok_table: 'Te lo llevamos a la mesa', ok_pick: 'Pasa a recogerlo cuando te avisemos', ko_h: 'Pago no completado', ko_p: 'No se ha cobrado nada. Tu pedido sigue en el carrito para que lo intentes de nuevo.',
+      e_closed: 'ya no está disponible ahora:', wl_h: '¿Cómo lo quieres?', wl_seat: 'Estoy en el local', wl_seat_s: 'Escanea el QR de tu mesa y te lo llevamos', wl_pick: 'Para recoger', wl_pick_s: 'Pídelo ahora y pásate a por ello', wl_skip: 'Solo quiero ver la carta', wl_change: 'Cambiar', e_pickup: 'Esa hora ya no está disponible. Elige otra.', e_unav: 'no está disponible:', e_table: 'No reconocemos esta mesa. Escanea de nuevo el QR de tu mesa o elige recoger.', e_pend: 'Tienes demasiados pedidos sin pagar. Espera unos minutos.', e_gen: 'No hemos podido preparar el pago. Inténtalo de nuevo.', e_net: 'Sin conexión. Inténtalo de nuevo.', e_dis: 'El pago online no está disponible ahora mismo. Pide en barra, por favor.',
       warn_h: 'Cuidado: alérgenos', warn_contains: 'contiene', warn_p: 'Son alérgenos que has marcado en tu perfil o en los filtros de la carta.', warn_team: 'Si lo pides, avisa también a nuestro equipo de tu alergia. ¿Quieres añadirlo igualmente?', warn_back: 'Volver', warn_ok: 'Añadir igualmente',
       pair_ing: 'Ingredientes', pair_al: 'Alérgenos',
       pair_h: '¿Algo para acompañar?', pair_all: 'Ver toda la carta de', pair_p: 'Esto le pega a tu', pair_no: 'No, gracias', pair_none: 'Continuar sin complementos', pair_go: 'Listo, continuar', pair_done: 'Listo',
-      from: 'Desde las', from_tmr: 'Desde mañana a las', shut_n: 'Pedidos desde las 9:00', shut_n_tmr: 'Pedidos desde mañana a las 9:00', pn_shut_k: 'Pedidos por la app · 9:00 – 20:00', pn_shut_h: 'Pedidos desde las 9:00', pn_shut_h_tmr: 'Pedidos desde mañana', pn_shut_p: 'Mientras, echa un ojo a la carta.', pn_kit_k: 'Brunch 9:00 – 12:30', pn_kit_h: 'Brunch terminado', pn_kit_p: 'Mañana, desde las 9:00.', pn_kit_more: 'Ahora puedes pedir', shut_btn: 'Pedidos desde las 9:00', gate_h: 'Ahora estamos cerrados', gate_p: 'Abrimos en {t}. Los pedidos son de 9:00 a 20:00 (hora de España), pero puedes seguir viendo la carta.', gate_stay: 'Ver la carta', gate_leave: 'Salir', close_x: 'Cerrar aviso', open_am: 'Abrimos hoy a las 9:00', open_pm: 'Abrimos mañana a las 9:00', opens_in: 'Abrimos en {t}', closed_h: 'Cerrado ahora', closed_p: 'Se puede pedir de 9:00 a 20:00 (hora de España).', until: 'Hasta las', party: '¿Cuántos sois?', scan: 'Escanear el QR de la mesa', scan_t: 'Escanea el QR de tu mesa', scan_p: 'Apunta la cámara al código QR que hay en tu mesa.', scan_deny: 'No hemos podido abrir la cámara. Comprueba el permiso del navegador o escanea el QR con la cámara de tu móvil.', scan_bad: 'Ese código no es de una mesa de ROCE. Prueba con otro.', scan_chk: 'Comprobando la mesa…', scan_ok: 'Mesa reconocida', scan_other: 'Escanear otra mesa', prot: 'Más proteína', side: 'Acompañamientos', na: 'No disponible ahora', avail: 'Disponible', with_: 'Con', done: 'Hecho', to_table: 'Pedido a la mesa', to_pick: 'Pedido para recoger en el local' },
+      from: 'Desde las', from_tmr: 'Desde mañana a las', pn_shut_k: 'Pedidos por la app · 9:00 – 20:00', pn_kit_k: 'Brunch 9:00 – 12:30', pn_kit_h: 'Brunch terminado', pn_kit_p: 'Mañana, desde las 9:00.', pn_kit_more: 'Ahora puedes pedir', shut_btn: 'Ahora no se puede pedir', gate_h: 'Ahora estamos cerrados', gate_p: 'Abrimos en {t}. Los pedidos son de 9:00 a 20:00 (hora de España), pero puedes seguir viendo la carta.', gate_stay: 'Ver la carta', gate_leave: 'Salir', close_x: 'Cerrar aviso', open_am: 'Abrimos hoy a las 9:00', open_pm: 'Abrimos mañana a las 9:00', opens_in: 'Abrimos en {t}', closed_h: 'Cerrado ahora', closed_p: 'Se puede pedir de 9:00 a 20:00 (hora de España).', until: 'Hasta las', party: '¿Cuántos sois?', scan: 'Escanear el QR de la mesa', scan_t: 'Escanea el QR de tu mesa', scan_p: 'Apunta la cámara al código QR que hay en tu mesa.', scan_deny: 'No hemos podido abrir la cámara. Comprueba el permiso del navegador o escanea el QR con la cámara de tu móvil.', scan_bad: 'Ese código no es de una mesa de ROCE. Prueba con otro.', scan_chk: 'Comprobando la mesa…', scan_ok: 'Mesa reconocida', scan_other: 'Escanear otra mesa', prot: 'Más proteína', side: 'Acompañamientos', na: 'No disponible ahora', avail: 'Disponible', with_: 'Con', done: 'Hecho', w_pick: 'Para recoger', w_pick_s: 'Lo recoges en el local', w_table_s: 'Te lo llevamos a la mesa' },
     en: { mesa: 'At table', mesa_s: 'We bring it to you', recoger: 'Pick up', recoger_s: 'Come and get it', mesa_n: "Scan your table's QR", where: 'Table', pick: 'Pick up', view: 'View order', your: 'Your order', how: 'How do you want it?',
-      choose: 'Choose', srv_h: 'How would you like it', srv_copa: 'Glass', srv_shot: 'Shot', pick_mix: 'Choose your mixer', pick_h: 'Choose {n} flavours', pick_left: '{k} to go', extras: 'Extras', note: 'Note for the kitchen', note_ph: 'Any allergy or special request…', note_bar: 'Note for the bar', add: 'Add', off: 'Unavailable', close: 'Close', total: 'Total', pay: 'Pay', soon: 'Payment arrives in the next step.', empty: "You haven't added anything yet.",
-      st_cart: 'Order', st_pay: 'Payment', st_conf: 'Confirm', next: 'Continue', back: 'Back', pay_h: 'Payment', pay_terms: 'By ordering you accept the', pay_terms_a: 'terms and conditions', pm_only_card: 'Cash payment is available when you order from your table: scan the table QR.', pm_big: 'For orders over €150 please pay by card.', sum_h: 'Summary', added: 'Added', undo: 'Undo', al_h: 'Allergens', paying: 'Preparing payment…', pm_h: 'How would you like to pay', pm_card: 'Card', pm_card_s: 'Pay now, instantly', pm_table: 'Pay at the table', pm_table_s: 'A waiter charges you (cash or card)', pay_table: 'Send to the kitchen', rm: 'Remove', cf_h: 'Confirm your order', cf_p: 'Made a mistake? Cancel now. Otherwise it is sent automatically.', cf_card: 'Taking you to payment in', cf_tbl: 'Sending to the kitchen in', cf_no: 'Cancel', cf_ok: 'Confirm now', cf_s: 's', keep: 'Add more', paying_t: 'Sending your order…', ok_h_t: 'Order sent!', ok_p_t: 'Your order is in the kitchen.', ok_s_sent: 'Sent', ok_s_table_pay: 'At your table, then we charge you', ok_total_t: 'To pay at the table', ok_pay_t: 'A waiter will charge you when serving. You can pay in cash or by card.', e_pt_off: 'Pay at the table is not available right now. Please pay by card.', e_pt_big: 'Orders over €150 must be paid by card.', e_pt_many: 'You already have several orders waiting to be paid at this table. Please call a waiter.', ok_h: 'Order received!', ok_p: 'Your order is in the kitchen.', ok_thanks: 'Thank you', ok_when: 'Time', ok_total: 'Total', ok_s_paid: 'Paid', ok_s_kitchen: 'In the kitchen', ok_s_table: 'At your table', ok_s_pick: 'Ready to collect', ok_mail: 'We have emailed the summary to', ok_help: 'Any problem with your order?', ok_wa: 'Message us on WhatsApp', ok_orders: 'My orders', ok_back: 'Back to the menu', ok_wait: 'Confirming your payment…', ok_ref: 'Order', ok_table: "We'll bring it to your table", ok_pick: "Come and pick it up when we let you know", ko_h: 'Payment not completed', ko_p: 'Nothing was charged. Your order is still in the cart so you can try again.',
-      e_closed: 'is no longer available right now:', wl_h: 'How would you like it?', wl_seat: "I'm here", wl_seat_s: "Scan your table's QR and we'll bring it over", wl_pick: 'Pickup', wl_pick_s: 'Order now and come to collect it', wl_skip: 'Just browsing the menu', wl_open: 'Orders from 9:00 to 20:00', wl_nobrunch: 'Brunch is over. Coffee, juices and drinks until 20:00.', wl_change: 'Change', pick_h: 'When will you pick it up?', pick_asap: 'As soon as possible', pick_at: 'Pickup at', pick_now: 'Pickup as soon as possible', pick_lim: 'Brunch food must be picked up by', e_pickup: 'That pickup time is no longer available. Please choose another.', e_unav: 'is not available:', e_table: "We don't recognise this table. Scan your table's QR again or choose pick up.", e_pend: 'You have too many unpaid orders. Wait a few minutes.', e_gen: "We couldn't prepare the payment. Try again.", e_net: 'No connection. Try again.', e_dis: 'Online payment is not available right now. Please order at the counter.',
+      choose: 'Choose', srv_h: 'How would you like it', srv_copa: 'Glass', srv_shot: 'Shot', pick_mix: 'Choose your mixer', pick_h: 'Choose {n} flavours', pick_left: '{k} to go', extras: 'Extras', note: 'Note for the kitchen', note_ph: 'Any allergy or special request…', note_bar: 'Note for the bar', add: 'Add', off: 'Unavailable', close: 'Close', pay: 'Pay', soon: 'Payment arrives in the next step.', empty: "You haven't added anything yet.",
+      pay_terms: 'By ordering you accept the', pay_terms_a: 'terms and conditions', pm_big: 'For orders over €150 please pay by card.', sum_h: 'Summary', added: 'Added', undo: 'Undo', al_h: 'Allergens', paying: 'Preparing payment…', pm_card: 'Card', pm_card_s: 'Pay now, instantly', pm_table: 'Pay at the table', pm_table_s: 'A waiter charges you (cash or card)', rm: 'Remove', paying_t: 'Sending your order…', ok_h_t: 'Order sent!', ok_p_t: 'Your order is in the kitchen.', ok_s_sent: 'Sent', ok_s_table_pay: 'At your table, then we charge you', ok_total_t: 'To pay at the table', ok_pay_t: 'A waiter will charge you when serving. You can pay in cash or by card.', e_pt_off: 'Pay at the table is not available right now. Please pay by card.', e_pt_big: 'Orders over €150 must be paid by card.', e_pt_many: 'You already have several orders waiting to be paid at this table. Please call a waiter.', ok_h: 'Order received!', ok_p: 'Your order is in the kitchen.', ok_thanks: 'Thank you', ok_when: 'Time', ok_total: 'Total', ok_s_paid: 'Paid', ok_s_kitchen: 'In the kitchen', ok_s_table: 'At your table', ok_s_pick: 'Ready to collect', ok_mail: 'We have emailed the summary to', ok_help: 'Any problem with your order?', ok_wa: 'Message us on WhatsApp', ok_orders: 'My orders', ok_back: 'Back to the menu', ok_wait: 'Confirming your payment…', ok_ref: 'Order', ok_table: "We'll bring it to your table", ok_pick: "Come and pick it up when we let you know", ko_h: 'Payment not completed', ko_p: 'Nothing was charged. Your order is still in the cart so you can try again.',
+      e_closed: 'is no longer available right now:', wl_h: 'How would you like it?', wl_seat: "I'm here", wl_seat_s: "Scan your table's QR and we'll bring it over", wl_pick: 'Pickup', wl_pick_s: 'Order now and come to collect it', wl_skip: 'Just browsing the menu', wl_change: 'Change', e_pickup: 'That pickup time is no longer available. Please choose another.', e_unav: 'is not available:', e_table: "We don't recognise this table. Scan your table's QR again or choose pick up.", e_pend: 'You have too many unpaid orders. Wait a few minutes.', e_gen: "We couldn't prepare the payment. Try again.", e_net: 'No connection. Try again.', e_dis: 'Online payment is not available right now. Please order at the counter.',
       warn_h: 'Careful: allergens', warn_contains: 'contains', warn_p: 'These are allergens you marked in your profile or in the menu filters.', warn_team: 'If you order it, please also tell our team about your allergy. Do you still want to add it?', warn_back: 'Back', warn_ok: 'Add anyway',
       pair_ing: 'Ingredients', pair_al: 'Allergens',
       pair_h: 'Something to go with it?', pair_all: 'See the full', pair_p: 'These go well with your', pair_no: 'No, thanks', pair_none: 'Continue without sides', pair_go: 'Done, continue', pair_done: 'Done',
-      from: 'From', from_tmr: 'From tomorrow at', shut_n: 'Orders from 9:00', shut_n_tmr: 'Orders from tomorrow at 9:00', pn_shut_k: 'App orders · 9:00 – 20:00', pn_shut_h: 'Orders from 9:00', pn_shut_h_tmr: 'Orders from tomorrow', pn_shut_p: 'Meanwhile, have a look at the menu.', pn_kit_k: 'Brunch 9:00 – 12:30', pn_kit_h: 'Brunch is over', pn_kit_p: 'Back tomorrow from 9:00.', pn_kit_more: 'You can order now', shut_btn: 'Orders from 9:00', gate_h: "We're closed right now", gate_p: 'We open in {t}. Orders are from 9:00 to 20:00 (Spanish time), but you can keep browsing the menu.', gate_stay: 'See the menu', gate_leave: 'Leave', close_x: 'Dismiss', open_am: 'We open today at 9:00', open_pm: 'We open tomorrow at 9:00', opens_in: 'We open in {t}', closed_h: 'Closed right now', closed_p: 'You can order from 9:00 to 20:00 (Spanish time).', until: 'Until', party: 'How many of you?', scan: 'Scan the table QR', scan_t: 'Scan your table QR', scan_p: 'Point the camera at the QR code on your table.', scan_deny: "We couldn't open the camera. Check the browser permission or scan the QR with your phone camera.", scan_bad: "That code isn't a ROCE table. Try another one.", scan_chk: 'Checking the table…', scan_ok: 'Table recognised', scan_other: 'Scan another table', prot: 'More protein', side: 'Sides', na: 'Not available now', avail: 'Available', with_: 'With', done: 'Done', to_table: 'Order to your table', to_pick: 'Order to pick up at the venue' }
+      from: 'From', from_tmr: 'From tomorrow at', pn_shut_k: 'App orders · 9:00 – 20:00', pn_kit_k: 'Brunch 9:00 – 12:30', pn_kit_h: 'Brunch is over', pn_kit_p: 'Back tomorrow from 9:00.', pn_kit_more: 'You can order now', shut_btn: 'Ordering is closed', gate_h: "We're closed right now", gate_p: 'We open in {t}. Orders are from 9:00 to 20:00 (Spanish time), but you can keep browsing the menu.', gate_stay: 'See the menu', gate_leave: 'Leave', close_x: 'Dismiss', open_am: 'We open today at 9:00', open_pm: 'We open tomorrow at 9:00', opens_in: 'We open in {t}', closed_h: 'Closed right now', closed_p: 'You can order from 9:00 to 20:00 (Spanish time).', until: 'Until', party: 'How many of you?', scan: 'Scan the table QR', scan_t: 'Scan your table QR', scan_p: 'Point the camera at the QR code on your table.', scan_deny: "We couldn't open the camera. Check the browser permission or scan the QR with your phone camera.", scan_bad: "That code isn't a ROCE table. Try another one.", scan_chk: 'Checking the table…', scan_ok: 'Table recognised', scan_other: 'Scan another table', prot: 'More protein', side: 'Sides', na: 'Not available now', avail: 'Available', with_: 'With', done: 'Done', w_pick: 'Pickup', w_pick_s: 'You collect it at the venue', w_table_s: 'We bring it to your table' }
   };
   var S = { mode: 'recoger', mesa: '', mesaName: '', cart: [], party: 2, pm: 'card', pickup: '' };
   var B = window.ROCE_BACKEND;
@@ -49,7 +49,34 @@
   /* Horario general de la app: de 9:00 a 20:00, siempre hora de España (Madrid) aunque el móvil esté en otro país. Fuera de ese horario no se puede pedir
      (el servidor lo comprueba también: app_orders_store_hours). */
   var STORE = { from: '09:00', to: '20:00' };
-  function storeOpen() { var n = nowHM(); return n >= STORE.from && n < STORE.to; }
+  /* Lo dice el servidor (horario y días cerrados de RoceCover); mientras llega, o si falla, el horario de siempre. */
+  var SHOP = null;   // { open, today: [minutos], tomorrow: [minutos], date, next_date }
+  function toMin(hm) { return (+hm.slice(0, 2)) * 60 + (+hm.slice(3)); }
+  function toHM(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }
+  function madridDate(add) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date(Date.now() + (add || 0) * 864e5)); }
+  function localInfo() {
+    var m = toMin(nowHM()), a = []; for (var x = 570; x <= 1200; x += 30) if (x >= m + 15) a.push(x);
+    return { open: nowHM() >= STORE.from && nowHM() < STORE.to, today: a, tomorrow: [], date: madridDate(0), next_date: madridDate(1) };
+  }
+  function shop() { return SHOP || localInfo(); }
+  function storeOpen() { return !!shop().open; }   // se puede pedir ya mismo
+  /* Día que se ofrece para recoger: hoy mientras quede alguna hora (o se pueda pedir ya); si no, mañana. */
+  function plan() {
+    var i = shop(), now = toMin(nowHM()), today = i.date === madridDate(0) ? i.today.filter(function (m) { return m >= now + 15; }) : [];
+    if (i.open) return { day: i.date, next: false, asap: true, slots: today };
+    if (today.length) return { day: i.date, next: false, asap: false, slots: today };
+    return { day: i.next_date, next: true, asap: false, slots: i.tomorrow || [] };
+  }
+  function canOrder() { return storeOpen() || (S.mode !== 'mesa' && plan().slots.length > 0); }   // ya, o programando la recogida
+  function loadShop() {
+    var A = window.ROCE_ACCT;
+    return (A ? A.session() : Promise.resolve(null)).then(function (se) {   // con sesión: el equipo del panel puede probar aunque esté cerrado
+      return fetch(B.url + '/rest/v1/rpc/app_store_info', { method: 'POST', headers: { apikey: B.anonKey, Authorization: 'Bearer ' + ((se && se.access_token) || B.anonKey), 'Content-Type': 'application/json' }, body: '{}' });
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !Array.isArray(j.today)) return;
+      var changed = JSON.stringify(j) !== JSON.stringify(SHOP); SHOP = j; if (changed) mark();
+    }).catch(function () { /* sin conexión: se queda el horario de siempre */ });
+  }
   function open(b) { var r = RULES[bk(b)], n = nowHM(); return !r || !((r.from && n < r.from) || (r.to && n >= r.to)); }
   function hoursLabel(b) { var r = RULES[bk(b)]; return !r ? '' : r.from ? t('from') + ' ' + r.from : t('until') + ' ' + r.to; }
 
@@ -72,13 +99,13 @@
     }); }); }); });
   }
   window.ROCE_AVAIL = {
-    item: function (b, it) { return open(b) && !soldOut[itemKey(b, it)]; },
+    item: function (b, it) { return (!storeOpen() || open(b)) && !soldOut[itemKey(b, it)]; },
     meal: function () { return nowHM() < '12:30' ? 'breakfast' : 'lunch'; },
     /* Todos los complementos disponibles ahora para un plato (con sus datos nutricionales): acompañamientos y más proteína. */
     addons: function (b) {
       var out = [];
       addonsFor(b).forEach(function (g) {
-        var ab = addonBlock(g); if (!ab || !open(ab)) return;
+        var ab = addonBlock(g); if (!ab || (storeOpen() && !open(ab))) return;
         ab.items.forEach(function (p, k) { if (!soldOut[itemKey(ab, p)]) out.push({ grp: g.id, k: k, name: p.name, price: p.price, it: p, blk: ab }); });
       });
       return out;
@@ -86,7 +113,7 @@
     suggest: function (b, okFn, o) {
       var out = [];
       addonsFor(b).forEach(function (g) {
-        var ab = addonBlock(g); if (!ab || !open(ab)) return;
+        var ab = addonBlock(g); if (!ab || (storeOpen() && !open(ab))) return;
         if (g.id === 'prot' && !(o.protein || o.hungry)) return;
         if (g.id === 'side' && !o.hungry) return;
         for (var k = 0; k < ab.items.length; k++) { var p = ab.items[k]; if (soldOut[itemKey(ab, p)] || !okFn(p, ab)) continue; out.push({ grp: g.id, k: k, name: p.name, price: p.price }); break; }
@@ -129,8 +156,9 @@
     var el = $('apClosed');
     if (!el) { var st = $('cvSections'); if (!st) return; el = document.createElement('div'); el.id = 'apClosed'; el.className = 'ap-panel'; el.setAttribute('role', 'status'); st.parentNode.insertBefore(el, st); }
     el.hidden = !c; if (!c) return;
-    el.dataset.short = t(nowHM() >= STORE.to ? 'shut_n_tmr' : 'shut_n');   // la línea corta que usa Ayuda
-    fillPanel(el, t('pn_shut_k'), t(nowHM() >= STORE.to ? 'pn_shut_h_tmr' : 'pn_shut_h'), t('pn_shut_p'));
+    var p = plan(), k = !p.slots.length ? 'none' : p.next ? 'tm' : 'td';
+    el.dataset.short = ck('short_' + k);   // la línea corta que usa Ayuda
+    fillPanel(el, t('pn_shut_k'), ck('pn_' + k + '_h'), ck(k === 'none' ? 'pn_none_p' : 'pn_can_p'));
   }
   /* ¿Toda la cocina fuera de hora (con la tienda abierta)? */
   function kitchenShut() {
@@ -282,7 +310,7 @@
   /* Añadir directo: solo platos sin variantes, sin «elige N» y sin mezcla/serving obligatorio. Devuelve false si hay que abrir el plato. */
   function quickAdd(li) {
     var m = /^it-(.+)-(\d+)$/.exec(li.id || ''); if (!m) return false; var b = blockOf(m[1]); if (!b) return false; var it = b.items[+m[2]];
-    if (!it || it.variants || it.pick || it.req || it.alt || !storeOpen() || !open(b) || soldOut[itemKey(b, it)]) return false;
+    if (!it || it.variants || it.pick || it.req || it.alt || !canOrder() || (storeOpen() && !open(b)) || soldOut[itemKey(b, it)]) return false;
     cur = { b: b, it: it, base: it, srv: 'copa', qty: 1, variant: -1, mix: null, extras: [], sel: { side: [], prot: [] }, openG: { side: false, prot: false }, note: '', ok: true, sold: false };
     var snap = JSON.stringify(S.cart), go = function () { addToCart(); toastUndo(t('added') + ' · ' + it.name, function () { S.cart = JSON.parse(snap); save(); paintBar(); }); try { if (navigator.vibrate) navigator.vibrate(8); } catch (x) { /* sin vibración */ } };
     var hh = itemAllergenHits(); if (hh.length) warnAllergens(it.name, hh, function () { hide(); }, go); else go();
@@ -382,7 +410,7 @@
     var nt = noteTexts(b);
     if (cur.ok) h += '<section class="cv-fs"><h3>' + nt.title + '</h3><textarea class="ap-note" id="apNote" maxlength="200" placeholder="' + esc(nt.ph) + '">' + esc(cur.note) + '</textarea></section>';
     h += (cur.ok ? '<div class="ap-qty"><button type="button" data-q="-1" aria-label="-">−</button><b>' + cur.qty + '</b><button type="button" data-q="1" aria-label="+">+</button></div>' : '') + '</div>';
-    h += '<div class="cv-sheet-actions ap-act1"><button type="button" class="cv-solid" data-addcart' + (storeOpen() && cur.ok && (!it.pick || mixSum() === it.pick) && !(it.req && cur.variant < 0) ? '' : ' disabled') + '>' + (!storeOpen() ? t('shut_btn') : !cur.ok ? (cur.sold ? soldTxt() : kitchenShut() && FOOD.indexOf(bk(cur.b)) !== -1 ? t('from_tmr') + ' 9:00' : t('off')) : (it.pick && mixSum() !== it.pick ? t('pick_left').replace('{k}', it.pick - mixSum()) : (it.req && cur.variant < 0) ? t('pick_mix') : t('add') + ' · ' + money((unit() + protTotal()) * cur.qty))) + '</button></div>';
+    h += '<div class="cv-sheet-actions ap-act1"><button type="button" class="cv-solid" data-addcart' + (canOrder() && cur.ok && (!it.pick || mixSum() === it.pick) && !(it.req && cur.variant < 0) ? '' : ' disabled') + '>' + (!canOrder() ? t('shut_btn') : !cur.ok ? (cur.sold ? soldTxt() : kitchenShut() && FOOD.indexOf(bk(cur.b)) !== -1 ? t('from_tmr') + ' 9:00' : t('off')) : (it.pick && mixSum() !== it.pick ? t('pick_left').replace('{k}', it.pick - mixSum()) : (it.req && cur.variant < 0) ? t('pick_mix') : t('add') + ' · ' + money((unit() + protTotal()) * cur.qty))) + '</button></div>';
     var sc = (dlg.querySelector('.cv-sheet-body') || {}).scrollTop || 0; show(h); var bd = dlg.querySelector('.cv-sheet-body'); if (bd) bd.scrollTop = sc;
   }
   function addToCart(quiet) {
@@ -392,7 +420,7 @@
     var f = S.cart.filter(function (l) { return l.key === key; })[0];
     if (f) f.qty += cur.qty; else S.cart.push({ key: key, item: bk(b) + '|' + (it.code || it.name), name: it.name, variant: curVar(), extras: cur.extras.map(function (k) { return b.extras.list[k][0].es; }), unit: unit(), qty: cur.qty, note: cur.note, detail: parts.join(' · ') });
     ADDON.forEach(function (g) {
-      var ab = addonBlock(g); if (!ab || !open(ab)) return;
+      var ab = addonBlock(g); if (!ab || (storeOpen() && !open(ab))) return;
       cur.sel[g.id].forEach(function (k) {
         var p = ab.items[k], k2 = [bk(ab), p.name, 'con', it.name, curVar()].join('|'), f2 = S.cart.filter(function (l) { return l.key === k2; })[0];
         if (f2) f2.qty += cur.qty; else S.cart.push({ key: k2, item: bk(ab) + '|' + (p.code || p.name), name: p.name, variant: '', extras: [], unit: cents(p.price), qty: cur.qty, note: '', detail: t('with_') + ' ' + it.name });
@@ -531,7 +559,7 @@
     var it = cur.it, als = (cur.variant >= 0 && it.variants && it.variants[cur.variant] && it.variants[cur.variant].al) ? it.variants[cur.variant].al : (it.al || []);
     if (it.pick && cur.mix) { als = []; it.variants.forEach(function (v, k) { if (cur.mix[k]) als = als.concat(v.al || []); }); }
     var hits = allergenHits(als).concat(allergenHits(addedAl()));
-    ADDON.forEach(function (g) { var ab = addonBlock(g); if (!ab || !open(ab)) return; (cur.sel[g.id] || []).forEach(function (k) { hits = hits.concat(allergenHits(ab.items[k].al)); }); });
+    ADDON.forEach(function (g) { var ab = addonBlock(g); if (!ab || (storeOpen() && !open(ab))) return; (cur.sel[g.id] || []).forEach(function (k) { hits = hits.concat(allergenHits(ab.items[k].al)); }); });
     return uniq(hits).sort(function (a, b) { return a - b; });
   }
   var warnBack = null, warnGo = null;
@@ -562,48 +590,134 @@
     });
     return out;
   }
-  /* Pasos del pedido (como en un checkout): Pedido → Pago → Confirmar */
-  function steps(n) {
-    return '<ol class="ap-steps" aria-label="' + esc(t('your')) + '">' + ['st_cart', 'st_pay', 'st_conf'].map(function (k, i) { return '<li class="' + (i + 1 < n ? 'is-done' : i + 1 === n ? 'is-on' : '') + '"' + (i + 1 === n ? ' aria-current="step"' : '') + '><i>' + (i + 1 < n ? '✓' : i + 1) + '</i><span>' + t(k) + '</span></li>'; }).join('') + '</ol>';
+  /* ── Pedido en tres pasos: 1 tu pedido (ticket) → 2 cuándo (o cómo pagas, en mesa) → 3 repaso y pago ── */
+  var CK = {
+    es: { step: 'Paso {n} de 3', back: 'Volver', next: 'Continuar', total: 'TOTAL', pay_table: 'en la mesa', close: 'Cerrar', cart_h: 'Tu pedido', when_h: '¿Cuándo lo recoges?', how_h: '¿Cómo pagas?', ok_h: '¿Todo bien?', more: 'Seguir pidiendo', see: 'Ver la carta', none_btn: 'Ahora no se puede pedir',
+      t_pick: 'PARA RECOGER', t_table: 'MESA', r_when: 'Recogida', r_pay: 'Pago', r_party: 'Personas', pay_card: 'tarjeta', 
+      today: 'Hoy', tomorrow: 'Mañana', asap: 'Lo antes posible', lim: 'Lo que llevas se recoge hasta las {h}.', gone: 'Ya no quedan horas para lo que llevas. Quita la comida de brunch o prueba mañana.',
+      next_h: 'Ya hemos cerrado por hoy', next_p: 'Elige tu hora para mañana, {d}.', early_h: 'Abrimos a las 9:00', early_p: 'Elige tu hora para hoy.', pay: 'Pagar {m}', send: 'Enviar a cocina',
+      go: 'Te llevamos al pago en', go_t: 'Lo enviamos a cocina en', secs: 's', now: 'Pagar ya', now_t: 'Enviar ya', cancel: 'Cancelar',
+      pn_tm_h: 'Pide para mañana', pn_td_h: 'Pide ya para hoy', pn_can_p: 'Elige lo que quieras y a qué hora lo recoges.', pn_none_h: 'Ahora no se puede pedir', pn_none_p: 'Mientras, echa un ojo a la carta.',
+      short_tm: 'Puedes pedir para recoger mañana.', short_td: 'Puedes pedir para recoger hoy desde las 9:30.', short_none: 'Ahora no se puede pedir.' },
+    en: { step: 'Step {n} of 3', back: 'Back', next: 'Continue', total: 'TOTAL', pay_table: 'at the table', close: 'Close', cart_h: 'Your order', when_h: 'When will you collect it?', how_h: 'How will you pay?', ok_h: 'All good?', more: 'Keep ordering', see: 'See the menu', none_btn: 'Ordering is closed',
+      t_pick: 'PICKUP', t_table: 'TABLE', r_when: 'Pickup', r_pay: 'Payment', r_party: 'People', pay_card: 'card', 
+      today: 'Today', tomorrow: 'Tomorrow', asap: 'As soon as possible', lim: 'What you have can be collected until {h}.', gone: 'There are no times left for your order. Remove the brunch food or try tomorrow.',
+      next_h: 'We have closed for today', next_p: 'Choose your time for tomorrow, {d}.', early_h: 'We open at 9:00', early_p: 'Choose your time for today.', pay: 'Pay {m}', send: 'Send to the kitchen',
+      go: 'Taking you to payment in', go_t: 'Sending to the kitchen in', secs: 's', now: 'Pay now', now_t: 'Send now', cancel: 'Cancel',
+      pn_tm_h: 'Order for tomorrow', pn_td_h: 'Order now for today', pn_can_p: 'Pick what you like and when you will collect it.', pn_none_h: 'Ordering is closed', pn_none_p: 'Have a look at the menu in the meantime.',
+      short_tm: 'You can order for pickup tomorrow.', short_td: 'You can order for pickup today from 9:30.', short_none: 'Ordering is closed right now.' }
+  };
+  function ck(k) { return CK[L()][k]; }
+  /* Lo que lleva el pedido marca entre qué horas se puede recoger (la comida de brunch, hasta las 12:30). */
+  function cartWindow() {
+    var w = { from: 0, to: 1200 };
+    S.cart.forEach(function (l) { var r = RULES[String(l.item || '').split('|')[0]]; if (!r) return; if (r.to) w.to = Math.min(w.to, toMin(r.to)); if (r.from) w.from = Math.max(w.from, toMin(r.from)); });
+    return w;
+  }
+  function pickupOptions() {
+    var p = plan(), w = cartWindow(), now = toMin(nowHM()), asap = p.asap, slots = p.slots.filter(function (m) { return m >= w.from && m <= w.to; });
+    if (storeOpen() && (now < w.from || (w.to < 1200 && now >= w.to))) { asap = false; slots = []; }   // lleva algo que ya no se sirve
+    return { day: p.day, next: p.next, asap: asap, slots: slots, limit: w.to };
+  }
+  /* S.pickup: '' = lo antes posible · 'AAAA-MM-DD HH:MM' = hora elegida · null = sin elegir */
+  function slotValue(day, m) { return day + ' ' + toHM(m); }
+  function pickOk(o) { return S.pickup === '' ? o.asap : o.slots.some(function (m) { return slotValue(o.day, m) === S.pickup; }); }
+  function checkPick() { var o = pickupOptions(); if (typeof S.pickup !== 'string' || !pickOk(o)) { S.pickup = o.asap ? '' : null; save(); } return o; }
+  function dayName(day) { return new Intl.DateTimeFormat(L() === 'en' ? 'en-GB' : 'es-ES', { weekday: 'long', day: 'numeric' }).format(new Date(day + 'T12:00:00Z')).replace(',', ''); }
+  function pickupText() {
+    if (!S.pickup) return ck('asap').toLowerCase();
+    var day = S.pickup.slice(0, 10);
+    return (day === madridDate(0) ? ck('today') : ck('tomorrow')).toLowerCase() + ' ' + S.pickup.slice(11);
+  }
+
+  function ckHead(n, back, title) {
+    return '<div class="ck-bar" aria-hidden="true"><i class="is-on"></i><i' + (n > 1 ? ' class="is-on"' : '') + '></i><i' + (n > 2 ? ' class="is-on"' : '') + '></i></div>' +
+      '<div class="ck-nav">' + (back ? '<button type="button" class="ck-ic" data-back="' + back + '" aria-label="' + ck('back') + '">' + ckIco('<path d="M15 5l-7 7 7 7"/>') + '</button>' : '<span></span>') +
+      '<span class="ck-step">' + ck('step').replace('{n}', n) + '</span><button type="button" class="ck-ic" data-close aria-label="' + ck('close') + '">' + ckIco('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div>' +
+      '<h2 class="ck-h">' + title + '</h2>';
+  }
+  function ckIco(d) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  function ckSheet(body, actions) { show('<div class="ck"><div class="cv-sheet-body">' + body + '</div><div class="cv-sheet-actions ck-act">' + actions + '</div></div>'); }
+  function ckBtn(attr, label, off) { return '<button type="button" class="ck-btn" ' + attr + (off ? ' disabled' : '') + '>' + label + '</button>'; }
+  /* El ticket: en el paso 1 se pueden cambiar las cantidades; en el 3 es el resumen. */
+  function ticket(edit, rows) {
+    var s = totals();
+    var lines = cartOrder().map(function (o) {
+      var l = o.l, i = o.i, par = parentOf(l), extra = o.sub ? '' : (par ? t('with_') + ' ' + par : l.detail || '');
+      return '<li' + (o.sub ? ' class="is-sub"' : '') + '><div class="ck-l"><span class="ck-ln">' + (edit ? '' : l.qty + ' ') + (o.sub ? '+ ' : '') + esc(l.name) + (extra ? '<em>' + esc(extra) + '</em>' : '') + (l.note ? '<em>“' + esc(l.note) + '”</em>' : '') + '</span><span class="ck-lp">' + money(l.unit * l.qty) + '</span></div>' +
+        (edit ? '<div class="ck-q"><button type="button" data-cq="' + i + ':-1" aria-label="-">−</button><b>' + l.qty + '</b><button type="button" data-cq="' + i + ':1" aria-label="+">+</button></div>' : '') + '</li>';
+    }).join('');
+    return '<div class="ck-ticket"><p class="ck-t-h">ROCE · ' + (S.mode === 'mesa' ? ck('t_table') + ' ' + esc(mesaLabel()) : ck('t_pick')) + '</p><ul>' + lines + '</ul>' +
+      '<p class="ck-t-total"><span>' + ck('total') + '</span><span>' + money(s.c) + '</span></p>' +
+      (rows ? rows.map(function (r) { return '<p class="ck-t-row"><span>' + r[0] + '</span><span>' + esc(String(r[1])) + '</span></p>'; }).join('') : '') + '</div>';
   }
   function openCart() {
-    view = 'cart'; var s = totals(), tbl = canTable(s.c), pin = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>';
-    var h = '<h2 class="ap-c-h"><span>' + t('your') + '</span>' + (s.n ? '<i class="ap-c-n">' + s.n + '</i>' : '') + '</h2>' + (S.cart.length ? steps(1) : '') + '<div class="cv-sheet-body">' +
-      '<p class="ap-c-where">' + pin + '<span>' + (S.mode === 'mesa' ? t('where') + ' ' + esc(mesaLabel()) + ' · ' + t('to_table') : t('to_pick')) + '</span><button type="button" class="ap-c-change" data-changemode>' + esc(t('wl_change')) + '</button></p>';
-    if (!S.cart.length) h += '<p class="ap-c-empty">' + t('empty') + '</p>';
-    else {
-      h += '<ul class="ap-c-list">' + cartOrder().map(function (o) {
-        var l = o.l, i = o.i;
-        if (o.sub) return '<li class="ap-c-line is-sub"><div class="ap-c-b"><div class="ap-c-top"><b>+ ' + esc(l.name) + '</b><span class="ap-c-p">' + money(l.unit * l.qty) + '</span></div><div class="ap-c-qty"><button type="button" data-cq="' + i + ':-1" aria-label="-">−</button><b>' + l.qty + '</b><button type="button" data-cq="' + i + ':1" aria-label="+">+</button></div></div></li>';
-        var f = findItem(l.item), img = f && f.it && f.it.img, par = parentOf(l);
-        return '<li class="ap-c-line">' + (img ? '<img class="ap-c-img" src="' + esc(img) + '" alt="">' : '<span class="ap-c-img is-none" aria-hidden="true"></span>') +
-          '<div class="ap-c-b"><div class="ap-c-top"><b>' + esc(l.name) + '</b><span class="ap-c-p">' + money(l.unit * l.qty) + '</span></div>' +
-          (par ? '<span class="ap-c-d">' + esc(t('with_')) + ' ' + esc(par) + '</span>' : (l.detail ? '<span class="ap-c-d">' + esc(l.detail) + '</span>' : '')) + (l.note ? '<span class="ap-c-d ap-c-note">“' + esc(l.note) + '”</span>' : '') +
-          '<div class="ap-c-qty"><button type="button" data-cq="' + i + ':-1" aria-label="-">−</button><b>' + l.qty + '</b><button type="button" data-cq="' + i + ':1" aria-label="+">+</button></div></div></li>';
-      }).join('') + '</ul>';
-      if (S.mode === 'mesa') h += '<div class="ap-c-party"><span>' + t('party') + '</span><div class="ap-c-qty"><button type="button" data-party="-1" aria-label="-">−</button><b>' + S.party + '</b><button type="button" data-party="1" aria-label="+">+</button></div></div>';
-      h += '<div class="ap-c-total"><span>' + t('total') + '</span><b>' + money(s.c) + '</b></div>';
-    }
-    h += '</div><div class="cv-sheet-actions ap-c-act"><button type="button" class="cv-ghost" data-close>' + t('keep') + '</button>' + (S.cart.length ? '<button type="button" class="cv-solid ap-c-pay" data-next' + (storeOpen() ? '' : ' disabled') + '><span>' + (storeOpen() ? t('next') : t('shut_btn')) + '</span><b>' + money(s.c) + '</b></button>' : '') + '</div>';
-    show(h);
+    view = 'cart';
+    if (!S.cart.length) { ckSheet(ckHead(1, '', ck('cart_h')) + '<p class="ck-empty">' + t('empty') + '</p>', ckBtn('data-close', ck('see'))); return; }
+    var can = canOrder();
+    ckSheet(ckHead(1, '', ck('cart_h')) + ticket(true) + whereRow('<button type="button" class="ap-c-change" data-changemode>' + esc(t('wl_change')) + '</button>'),
+      ckBtn('data-next', can ? ck('next') + ' · ' + money(totals().c) : ck('none_btn'), !can) + '<button type="button" class="ck-link" data-close>' + ck('more') + '</button>');
   }
-  /* Paso 2: cómo pagar (en otra pantalla, para que nunca quede tapado) */
-  function openPay() {
+  /* Dónde se recibe el pedido: icono, dos líneas y «Cambiar». */
+  function whereRow(right) {
+    var mesa = S.mode === 'mesa';
+    var ic = mesa ? '<path d="M3 9h18M6 9l-1.5 11M18 9l1.5 11M12 9v11"/>' : '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/>';
+    return '<div class="ap-where"><i class="ap-where-ic">' + ckIco(ic) + '</i><span class="ap-where-t"><b>' + (mesa ? t('where') + ' ' + esc(mesaLabel()) : t('w_pick')) + '</b><small>' + t(mesa ? 'w_table_s' : 'w_pick_s') + '</small></span>' + right + '</div>';
+  }
+  function payChoice() { var tbl = canTable(totals().c); if (!tbl && S.pm === 'table') S.pm = 'card'; return tbl && S.pm === 'table'; }
+  /* Paso 2: para recoger, la hora (franjas de media hora); en mesa, cuántos sois y cómo pagáis. */
+  function openStep2() {
     if (!S.cart.length) { openCart(); return; }
-    if (!storeOpen()) { showMsg(t('closed_h'), t('closed_p')); return; }
-    view = 'pay'; var s = totals(), tbl = canTable(s.c); if (!tbl && S.pm === 'table') S.pm = 'card'; var useT = tbl && S.pm === 'table';
-    var ic1 = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg>';
-    var ic2 = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg>';
-    var h = '<h2 class="ap-c-h"><span>' + t('pay_h') + '</span></h2>' + steps(2) + '<div class="cv-sheet-body">' +
-      '<div class="ap-sum"><span>' + s.n + ' × · ' + (S.mode === 'mesa' ? t('where') + ' ' + esc(mesaLabel()) : t('to_pick')) + '</span><b>' + money(s.c) + '</b></div>' +
-      (S.mode === 'recoger' ? pickupHtml() : '') +
-      '<div class="ap-pm" role="radiogroup" aria-label="' + esc(t('pm_h')) + '"><p class="ap-pm-h">' + t('pm_h') + '</p>' +
-      '<button type="button" role="radio" aria-checked="' + !useT + '" class="ap-pm-o' + (!useT ? ' is-on' : '') + '" data-pm="card">' + ic1 + '<span><b>' + t('pm_card') + '</b><small>' + t('pm_card_s') + '</small></span><i></i></button>' +
-      (tbl ? '<button type="button" role="radio" aria-checked="' + useT + '" class="ap-pm-o' + (useT ? ' is-on' : '') + '" data-pm="table">' + ic2 + '<span><b>' + t('pm_table') + '</b><small>' + t('pm_table_s') + '</small></span><i></i></button>' : '') + '</div>' +
-      (!tbl ? '<p class="ap-pm-note">' + t(S.mode === 'mesa' && s.c > 15000 ? 'pm_big' : 'pm_only_card') + '</p>' : '') +
-      '<p class="ap-pm-note">' + t('pay_terms') + ' <a href="https://roce.es/terminos.html" target="_blank" rel="noopener">' + t('pay_terms_a') + '</a>.</p></div>' +
-      '<div class="cv-sheet-actions ap-c-act"><button type="button" class="cv-ghost" data-back>' + t('back') + '</button><button type="button" class="cv-solid ap-c-pay" data-pay><span>' + (useT ? t('pay_table') : t('pay')) + '</span><b>' + money(s.c) + '</b></button></div>';
-    show(h);
+    if (!canOrder()) { openCart(); return; }
+    view = 'step2';
+    if (S.mode === 'mesa') {
+      var tbl = canTable(totals().c), useT = payChoice();
+      var ic1 = ckIco('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/>'), ic2 = ckIco('<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/>');
+      var opt = function (v, on, ic, b, sm) { return '<button type="button" role="radio" aria-checked="' + on + '" class="ck-opt' + (on ? ' is-on' : '') + '" data-pm="' + v + '">' + ic + '<span><b>' + b + '</b><small>' + sm + '</small></span></button>'; };
+      ckSheet(ckHead(2, '1', ck('how_h')) + '<div class="ck-opts" role="radiogroup">' + opt('card', !useT, ic1, t('pm_card'), t('pm_card_s')) + (tbl ? opt('table', useT, ic2, t('pm_table'), t('pm_table_s')) : '') + '</div>' +
+        (!tbl ? '<p class="ck-note">' + t('pm_big') + '</p>' : '') +
+        '<div class="ck-party"><span>' + t('party') + '</span><div><button type="button" data-party="-1" aria-label="-">−</button><b>' + S.party + '</b><button type="button" data-party="1" aria-label="+">+</button></div></div>',
+        ckBtn('data-next2', ck('next')));
+      return;
+    }
+    var o = checkPick();
+    var chip = function (v, label, wide) { return '<button type="button" class="ck-chip' + (wide ? ' is-wide' : '') + (S.pickup === v ? ' is-on' : '') + '" data-slot="' + v + '" aria-pressed="' + (S.pickup === v) + '">' + label + '</button>'; };
+    var info = o.next && o.slots.length ? [ck('next_h'), ck('next_p').replace('{d}', dayName(o.day))] : !o.next && !o.asap && !storeOpen() && o.slots.length ? [ck('early_h'), ck('early_p')] : null;
+    ckSheet(ckHead(2, '1', ck('when_h')) + (info ? '<div class="ck-info"><b>' + info[0] + '</b><span>' + info[1] + '</span></div>' : '') +
+      (o.asap || o.slots.length ? '<div class="ck-grid">' + (o.asap ? chip('', ck('asap'), true) : '') + o.slots.map(function (m) { return chip(slotValue(o.day, m), toHM(m)); }).join('') + '</div>' +
+        (o.limit < 1200 ? '<p class="ck-note">' + ck('lim').replace('{h}', toHM(o.limit)) + '</p>' : '') : '<p class="ck-note">' + ck('gone') + '</p>'),
+      ckBtn('data-next2', ck('next'), S.pickup === null));
+  }
+  function summaryRows(useT) {
+    return S.mode === 'mesa' ? [[ck('r_party'), S.party], [ck('r_pay'), ck(useT ? 'pay_table' : 'pay_card')]] : [[ck('r_when'), pickupText()], [ck('r_pay'), ck('pay_card')]];
+  }
+  /* Paso 3: el ticket completo y pagar. */
+  function openStep3() {
+    if (!S.cart.length) { openCart(); return; }
+    if (!canOrder() || (S.mode !== 'mesa' && !pickOk(pickupOptions()))) { openStep2(); return; }
+    view = 'step3'; var useT = S.mode === 'mesa' && payChoice();
+    ckSheet(ckHead(3, '2', ck('ok_h')) + ticket(false, summaryRows(useT)) + '<p class="ck-terms">' + t('pay_terms') + ' <a href="https://roce.es/terminos.html" target="_blank" rel="noopener">' + t('pay_terms_a') + '</a>.</p>',
+      ckBtn('data-pay', useT ? ck('send') : ck('pay').replace('{m}', money(totals().c))));
+  }
+
+  /* Antes de enviar: 10 segundos para cancelar si alguien se ha equivocado. Cerrar la hoja también cancela. */
+  var cfT = 0, cfGo = null;
+  function cfClear() { clearInterval(cfT); cfT = 0; cfGo = null; }
+  /* El aviso «close» llega con retraso: tras identificarse, la hoja se cierra y se vuelve a abrir al momento con la cuenta atrás.
+     Solo se cancela si de verdad sigue cerrada; si no, «Pagar ya» se quedaba sin hacer nada. */
+  dlg.addEventListener('close', function () { if (!dlg.open) cfClear(); });
+  function confirmBar(go, isT) {
+    cfClear(); if (paying || !S.cart.length) return;
+    var SEC = 10, t0 = Date.now(); view = 'confirm'; cfGo = go;
+    ckSheet(ckHead(3, '', ck('ok_h')) + '<div class="ck-print">' + ticket(false, summaryRows(isT)) + '</div>',
+      '<div class="ap-cf-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + SEC + '" aria-valuenow="' + SEC + '"><i style="animation-duration:' + SEC + 's"></i></div>' +
+      '<p class="ck-count">' + ck(isT ? 'go_t' : 'go') + ' <b id="apCfN">' + SEC + '</b> ' + ck('secs') + '</p>' +
+      '<div class="ck-two"><button type="button" class="ck-btn is-light" data-cfno>' + ck('cancel') + '</button><button type="button" class="ck-btn" data-cfok>' + ck(isT ? 'now_t' : 'now') + '</button></div>');
+    cfT = setInterval(function () {
+      var left = Math.max(0, SEC - Math.floor((Date.now() - t0) / 1000)), n = document.getElementById('apCfN'); if (n) n.textContent = left;
+      var bar = document.querySelector('.ap-cf-bar'); if (bar) bar.setAttribute('aria-valuenow', left);
+      if (Date.now() - t0 >= SEC * 1000) { var g = cfGo; cfClear(); if (g && view === 'confirm') g(); }
+    }, 250);
   }
 
   /* Eventos */
@@ -623,7 +737,7 @@
   $('apModeBtn').addEventListener('click', openMode);
   $('apCartOpen').addEventListener('click', openCart);
   dlg.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-changemode],[data-close],[data-okorders],[data-mode],[data-srv],[data-v],[data-mx],[data-x],[data-q],[data-cq],[data-addcart],[data-pay],[data-next],[data-back],[data-pm],[data-cfno],[data-cfok],[data-fold],[data-pr],[data-party],[data-scan],[data-pair],[data-pairsheet],[data-pairno],[data-warnback],[data-warnok]'); if (!el || el.disabled) return;
+    var el = e.target.closest('[data-changemode],[data-close],[data-okorders],[data-mode],[data-srv],[data-v],[data-mx],[data-x],[data-q],[data-cq],[data-addcart],[data-pay],[data-next],[data-next2],[data-slot],[data-back],[data-pm],[data-cfno],[data-cfok],[data-fold],[data-pr],[data-party],[data-scan],[data-pair],[data-pairsheet],[data-pairno],[data-warnback],[data-warnok]'); if (!el || el.disabled) return;
     if (el.hasAttribute('data-changemode')) openMode();
     else if (el.hasAttribute('data-close')) hide();
     else if (el.hasAttribute('data-okorders')) { hide(); if (window.ROCE_ACCT) window.ROCE_ACCT.open(); }
@@ -643,14 +757,16 @@
     else if (el.hasAttribute('data-warnback')) { var wb = warnBack; warnBack = warnGo = null; if (wb) wb(); else hide(); }
     else if (el.hasAttribute('data-warnok')) { var wg = warnGo; warnBack = warnGo = null; if (wg) wg(); }
     else if (el.hasAttribute('data-scan')) { openScan(); }
-    else if (el.dataset.party) { S.party = Math.max(1, Math.min(20, S.party + (+el.dataset.party))); save(); openCart(); }
+    else if (el.dataset.party) { S.party = Math.max(1, Math.min(20, S.party + (+el.dataset.party))); save(); openStep2(); }
     else if (el.hasAttribute('data-fold') && cur) { keepNote(); cur.openG[el.dataset.fold] = !cur.openG[el.dataset.fold]; paintItem(); }
     else if (el.dataset.pr !== undefined && cur) { keepNote(); var pp = el.dataset.pr.split(':'), arr = cur.sel[pp[0]], kp = +pp[1], ip = arr.indexOf(kp); if (ip === -1) arr.push(kp); else arr.splice(ip, 1); paintItem(); }
-    else if (el.hasAttribute('data-next')) openPay();
-    else if (el.hasAttribute('data-back')) openCart();
-    else if (el.dataset.pm) { S.pm = el.dataset.pm === 'table' ? 'table' : 'card'; save(); openPay(); }
+    else if (el.hasAttribute('data-next')) openStep2();
+    else if (el.hasAttribute('data-next2')) openStep3();
+    else if (el.dataset.slot !== undefined) { S.pickup = el.dataset.slot; save(); openStep2(); }
+    else if (el.dataset.back !== undefined) { if (el.dataset.back === '2') openStep2(); else openCart(); }
+    else if (el.dataset.pm) { S.pm = el.dataset.pm === 'table' ? 'table' : 'card'; save(); openStep2(); }
     else if (el.hasAttribute('data-pay')) { var useT = S.pm === 'table' && canTable(totals().c); if (window.ROCE_ACCT) window.ROCE_ACCT.require(function () { confirmBar(useT ? startTablePay : startCheckout, useT); }); }
-    else if (el.hasAttribute('data-cfno')) { cfClear(); openPay(); }
+    else if (el.hasAttribute('data-cfno')) { cfClear(); openStep3(); }
     else if (el.hasAttribute('data-cfok')) { var cg = cfGo; cfClear(); if (cg) cg(); }
   });
 
@@ -684,44 +800,6 @@
     ['Ds_SignatureVersion', 'Ds_MerchantParameters', 'Ds_Signature'].forEach(function (k) { var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = p[k]; f.appendChild(i); });
     document.body.appendChild(f); f.submit();
   }
-  /* Hora de recogida: cada cuarto de hora, desde dentro de 15 min hasta el cierre (20:00) o hasta que deja de servirse lo que lleva el pedido
-     (la comida de brunch, 12:30). Vacío = lo antes posible. El servidor lo vuelve a comprobar (app_order_set_pickup). */
-  var PICK_PREP = 15;
-  function toMin(hm) { return (+hm.slice(0, 2)) * 60 + (+hm.slice(3)); }
-  function toHM(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }
-  function pickupLimit() { return S.cart.reduce(function (lim, l) { var r = RULES[String(l.item || '').split('|')[0]]; return r && r.to ? Math.min(lim, toMin(r.to)) : lim; }, toMin(STORE.to)); }
-  function pickupSlots() { var out = [], m = Math.ceil((toMin(nowHM()) + PICK_PREP) / 15) * 15, end = pickupLimit(); for (; m <= end; m += 15) out.push(toHM(m)); return out; }
-  function pickupText() { return S.pickup ? t('pick_at') + ' ' + S.pickup : t('pick_now'); }
-  function pickupHtml() {
-    var slots = pickupSlots(), lim = pickupLimit();
-    if (S.pickup && slots.indexOf(S.pickup) === -1) { S.pickup = ''; save(); }
-    return '<div class="ap-when"><label class="ap-pm-h" for="apPickup">' + esc(t('pick_h')) + '</label><select id="apPickup">' +
-      '<option value="">' + esc(t('pick_asap')) + '</option>' + slots.map(function (h) { return '<option value="' + h + '"' + (S.pickup === h ? ' selected' : '') + '>' + h + '</option>'; }).join('') + '</select>' +
-      (lim < toMin(STORE.to) ? '<p class="ap-pm-note">' + esc(t('pick_lim')) + ' ' + toHM(lim) + '.</p>' : '') + '</div>';
-  }
-  dlg.addEventListener('change', function (e) { if (e.target && e.target.id === 'apPickup') { S.pickup = e.target.value; save(); } });
-
-  /* Antes de enviar: 10 segundos para confirmar o cancelar si alguien se ha equivocado. Cerrar la hoja también cancela. */
-  var cfT = 0, cfGo = null;
-  function cfClear() { clearInterval(cfT); cfT = 0; cfGo = null; }
-  /* El aviso «close» llega con retraso: tras identificarse, la hoja se cierra y se vuelve a abrir al momento con la cuenta atrás.
-     Solo se cancela si de verdad sigue cerrada; si no, «Confirmar ahora» se quedaba sin hacer nada. */
-  dlg.addEventListener('close', function () { if (!dlg.open) cfClear(); });
-  function confirmBar(go, isT) {
-    cfClear(); if (paying || !S.cart.length) return;
-    var SEC = 10, s = totals(), t0 = Date.now(); view = 'confirm'; cfGo = go;
-    var rows = cartOrder().map(function (o) { var l = o.l; return '<li' + (o.sub ? ' class="is-sub"' : '') + '><span class="ap-cf-q">' + l.qty + '×</span><span class="ap-cf-n">' + (o.sub ? '+ ' : '') + esc(l.name) + (!o.sub && l.detail ? '<em>' + esc(l.detail) + '</em>' : '') + '</span><b>' + money(l.unit * l.qty) + '</b></li>'; }).join('');
-    show('<h2 class="ap-c-h">' + t('cf_h') + '</h2>' + steps(3) + '<div class="cv-sheet-body"><p class="ap-cf-p">' + t('cf_p') + '</p><ul class="ap-cf-list">' + rows + '</ul>' +
-      '<div class="ap-c-total"><span>' + (S.mode === 'mesa' ? t('where') + ' ' + esc(mesaLabel()) : esc(pickupText())) + '</span><b>' + money(s.c) + '</b></div>' +
-      '<div class="ap-cf-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + SEC + '" aria-valuenow="' + SEC + '"><i style="animation-duration:' + SEC + 's"></i></div>' +
-      '<p class="ap-cf-n2">' + t(isT ? 'cf_tbl' : 'cf_card') + ' <b id="apCfN">' + SEC + '</b> ' + t('cf_s') + '</p></div>' +
-      '<div class="cv-sheet-actions ap-c-act"><button type="button" class="cv-ghost ap-cf-no" data-cfno>' + t('cf_no') + '</button><button type="button" class="cv-solid" data-cfok>' + t('cf_ok') + '</button></div>');
-    cfT = setInterval(function () {
-      var left = Math.max(0, SEC - Math.floor((Date.now() - t0) / 1000)), n = document.getElementById('apCfN'); if (n) n.textContent = left;
-      var bar = document.querySelector('.ap-cf-bar'); if (bar) bar.setAttribute('aria-valuenow', left);
-      if (Date.now() - t0 >= SEC * 1000) { var g = cfGo; cfClear(); if (g && view === 'confirm') g(); }
-    }, 250);
-  }
   /* Cobro abierto a todos (Redsys en modo REAL). PAY_LIVE = false lo vuelve a limitar al móvil de quien abre la app con ?pay=1
      (queda recordado); con ?pay=0 se apaga en ese móvil. */
   var PAY_LIVE = true;
@@ -732,14 +810,17 @@
     if (paying || !S.cart.length) return;
     paying = true; view = 'msg'; show('<h2>' + t('paying') + '</h2><div class="cv-sheet-body"><p>&nbsp;</p></div>');
     var items = S.cart.map(function (l) { return { key: l.item, qty: l.qty, variant: l.variant || '', extras: l.extras || [], note: l.note || '' }; });
-    window.ROCE_ACCT.rest('POST', '/rest/v1/rpc/app_create_order', { p_mode: S.mode, p_code: S.mode === 'mesa' ? S.mesa : '', p_notes: '', p_items: items, p_party: S.mode === 'mesa' ? S.party : null })
+    window.ROCE_ACCT.rest('POST', '/rest/v1/rpc/app_create_order', { p_mode: S.mode, p_code: S.mode === 'mesa' ? S.mesa : '', p_notes: '', p_items: items, p_party: S.mode === 'mesa' ? S.party : null, p_pickup: S.mode === 'recoger' && S.pickup ? S.pickup : null })
       .then(function (r) {
         try { localStorage.setItem('roce_app_pending', JSON.stringify({ ref: r.ref, id: r.id, at: Date.now() })); } catch (e) {}
-        if (S.mode !== 'recoger' || !S.pickup) return payApp(r.id);
-        return window.ROCE_ACCT.rest('POST', '/rest/v1/rpc/app_order_set_pickup', { p_order: r.id, p_time: S.pickup }).then(function () { return payApp(r.id); });
+        return payApp(r.id);
       })
       .then(function (p) { postToBank(p); })
-      .catch(function (x) { paying = false; showMsg(t('your'), (x && x.message === 'disabled') || (x && x.status === 503) ? t('e_dis') : errText(x)); });
+      .catch(function (x) {
+        paying = false;
+        if (/bad_pickup/.test(String(x && x.message))) { S.pickup = null; save(); loadShop().then(function () { openStep2(); toast(t('e_pickup')); }); return; }   // la hora ya no vale: a elegir otra
+        showMsg(t('your'), (x && x.message === 'disabled') || (x && x.status === 503) ? t('e_dis') : errText(x));
+      });
   }
   /* Pago en mesa: se crea el pedido y se marca «a cobrar en mesa»; entra en cocina sin pasar por el banco. */
   function startTablePay() {
@@ -754,10 +835,14 @@
       .catch(function (x) { paying = false; showMsg(t('your'), errText(x)); });
   }
   /* Vuelta del banco: ?pago=ok|ko&ref=… (o, en pago en mesa, llamada directa) */
+  function pickupWhen(iso) {
+    var d = new Date(iso), day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(d), h = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d);
+    return (day === madridDate(0) ? '' : esc(dayName(day)) + ' · ') + h;
+  }
   function handleReturn(rr) {
     var ret = rr; if (!ret) return;
     if (ret.st !== 'ok') { showMsg(t('ko_h'), t('ko_p')); return; }
-    S.cart = []; S.pickup = ''; save(); paintBar();
+    S.cart = []; S.pickup = null; save(); paintBar();
     var tries = 0, shown = false;
     function paint(o) {
       var paid = o && (o.payment_status === 'paid' || o.payment_status === 'table'), isT = !!(o && o.payment_status === 'table');
@@ -777,7 +862,7 @@
         '<div class="ap-ok-top"><span class="ap-ok-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
         '<p>' + t('ok_thanks') + (first ? ', ' + esc(first) : '') + '. ' + t(isT ? 'ok_p_t' : 'ok_p') + '</p></div>' +
         '<ol class="ap-ok-steps"><li class="is-done"><i></i><span>' + t(isT ? 'ok_s_sent' : 'ok_s_paid') + '</span></li><li class="is-now"><i></i><span>' + t('ok_s_kitchen') + '</span></li><li><i></i><span>' + (isT ? t('ok_s_table_pay') : mesa ? t('ok_s_table') : t('ok_s_pick')) + '</span></li></ol>' +
-        '<div class="ap-ok-card"><div class="ap-ok-meta"><div><small>' + t('ok_ref') + '</small><b>' + esc(ret.ref) + '</b></div><div><small>' + (mesa ? t('where') : t('recoger')) + '</small><b>' + (mesa ? esc(o.table_name || '') : o.pickup_at ? new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(o.pickup_at)) : esc(t('pick_asap'))) + '</b></div>' + (hm ? '<div><small>' + t('ok_when') + '</small><b>' + hm + '</b></div>' : '') + '</div>' +
+        '<div class="ap-ok-card"><div class="ap-ok-meta"><div><small>' + t('ok_ref') + '</small><b>' + esc(ret.ref) + '</b></div><div><small>' + (mesa ? t('where') : t('recoger')) + '</small><b>' + (mesa ? esc(o.table_name || '') : o.pickup_at ? pickupWhen(o.pickup_at) : esc(ck('asap'))) + '</b></div>' + (hm ? '<div><small>' + t('ok_when') + '</small><b>' + hm + '</b></div>' : '') + '</div>' +
         (rows ? '<ul class="ap-ok-list">' + rows + '</ul>' : '') +
         '<p class="ap-ok-total"><span>' + t(isT ? 'ok_total_t' : 'ok_total') + '</span><b>' + money(o.total_cents) + '</b></p></div>' +
         '<p class="ap-ok-note">' + (isT ? t('ok_pay_t') : mesa ? t('ok_table') + ' ' + esc(o.table_name || '') + '.' : t('ok_pick') + '.') + (o.email && !isT ? ' ' + t('ok_mail') + ' <b>' + esc(o.email) + '</b>.' : '') + '</p>' +
@@ -827,11 +912,10 @@
     var lang = L(), arrow = '<i aria-hidden="true">→</i>';
     var icQ = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 8h3v3H8zM13 13h3v3h-3zM14 8h2v2M8 14h2v2"/></svg>';
     var icB = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>';
-    var note = !storeOpen() ? t(nowHM() >= STORE.to ? 'shut_n_tmr' : 'shut_n') : kitchenShut() ? t('wl_nobrunch') : t('wl_open');
     var opt = function (act, cls, ic, b, sm) { return '<button type="button" class="ap-gate-o' + cls + '" data-gate="' + act + '">' + ic + '<span><b>' + esc(b) + '</b><small>' + esc(sm) + '</small></span>' + arrow + '</button>'; };
     g.innerHTML = '<div class="ap-gate-in"><div class="ap-gate-top"><img src="/assets/logo/roce-horizontal-black.svg" alt="ROCE"><div class="ap-gate-lang"><button type="button" data-gate="es" aria-pressed="' + (lang !== 'en') + '">ES</button><button type="button" data-gate="en" aria-pressed="' + (lang === 'en') + '">EN</button></div></div>' +
       '<h1>' + esc(t('wl_h')) + '</h1>' + (g.dataset.bad ? '<p class="ap-gate-bad" role="alert">' + esc(t('e_table')) + '</p>' : '') + '<div class="ap-gate-list">' + opt('seat', ' is-dark', icQ, t('wl_seat'), t('wl_seat_s')) + opt('pick', '', icB, t('wl_pick'), t('wl_pick_s')) + '</div>' +
-      '<p class="ap-gate-note">' + esc(note) + '</p><button type="button" class="ap-gate-skip" data-gate="skip">' + esc(t('wl_skip')) + '</button></div>';
+      '<button type="button" class="ap-gate-skip" data-gate="skip">' + esc(t('wl_skip')) + '</button></div>';
   }
   function gate(badQr) {
     var seen = false; try { seen = !!sessionStorage.getItem('roce_gate'); } catch (e) {}
@@ -847,6 +931,8 @@
       S.mode = 'recoger'; save(); paintMode(); gateDone();
     });
   }
+  setTimeout(loadShop, 0); setInterval(function () { if (!document.hidden) loadShop(); }, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) loadShop(); });
   paintMode(); paintBar(); mark(); loadAvail(); resolveTable().then(function (ok) { if (q.get('m') && ok === false) gate(true); }); gate(); setTimeout(function () { handleReturn(ret); }, 400);
   /* Precios y agotados al día: Ágora manda en los precios (se sincronizan cada minuto en la base de datos), así que la app los vuelve a leer sola cada 5 segundos mientras la pantalla está abierta. */
   setInterval(function () { if (!document.hidden) loadAvail(); }, 5000);
@@ -857,7 +943,7 @@
     var b = blockOf(m[1]), it = b && b.items[+m[2]]; if (!it) return null;
     var c = { b: b, it: it, base: it, srv: 'copa', qty: 1, variant: -1, mix: null, extras: [], sel: { side: [], prot: [] }, openG: { side: false, prot: false }, note: '', ok: true, sold: false };
     String(preset || '').split(',').forEach(function (x) { var p = x.split(':'); if (c.sel[p[0]] && p[1] !== undefined) c.sel[p[0]].push(+p[1]); });
-    var state = !storeOpen() || !open(b) || soldOut[itemKey(b, it)] ? 'off' : it.variants || it.pick || it.req || it.alt ? 'options' : 'ready';
+    var state = !canOrder() || (storeOpen() && !open(b)) || soldOut[itemKey(b, it)] ? 'off' : it.variants || it.pick || it.req || it.alt ? 'options' : 'ready';
     if (state === 'ready') { var keep = cur; cur = c; if (itemAllergenHits().length) state = 'options'; cur = keep; }
     return { state: state, cur: c };
   }

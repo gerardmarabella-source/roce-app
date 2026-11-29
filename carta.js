@@ -288,7 +288,9 @@
     b.setAttribute('aria-expanded', String(open));
   });
 
-  function openAl() { var d = $('cvSheet'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+  function openAl() { var d = $('cvSheet'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); quietFocus(d); }
+  /* Al abrir una hoja el iPhone marca por su cuenta el primer botón (recuadro azul): el foco se deja en la hoja. */
+  function quietFocus(d) { var b = d.firstElementChild; b.setAttribute('tabindex', '-1'); try { b.focus({ preventScroll: true }); } catch (e) {} }
   $('cvFootNav').addEventListener('click', function (e) { var b = e.target.closest('.cv-fn'); if (b && b.dataset.sec !== cur) setSheet(b.dataset.sec); else if (b) window.scrollTo({ top: 0, behavior: 'smooth' }); });
   $('cvAlBtn').addEventListener('click', openAl);
   /* Cartas y secciones, en el desplegable de «Menú»: al tocar una carta se despliegan sus secciones
