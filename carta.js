@@ -46,8 +46,7 @@
   try { var s0 = JSON.parse(sessionStorage.getItem('roce_carta_f') || 'null'); if (s0) F = { al: s0.al || [], diet: s0.diet || [], ing: s0.ing || { m: 'sin', k: [] } }; } catch (e) {}
   var cur = (location.hash || '').replace('#', '');
   cur = { brunch: 'kitchen', bebidas: 'coffee' }[cur] || cur;   // enlaces antiguos
-  var landing = !D.sections.some(function (s) { return s.id === cur; });   // el QR abre primero el menú; desde ahí se elige la carta
-  if (landing) cur = 'kitchen';
+  if (!D.sections.some(function (s) { return s.id === cur; })) cur = 'kitchen';
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -154,7 +153,7 @@
   function render() {
     document.documentElement.lang = L;
     $('cvLegalF').innerHTML = legalHtml();
-    $('cvAlLabel').textContent = ui('filters'); $('cvMenuLabel').textContent = ui('menu_btn'); $('cvCloseLabel').textContent = ui('close');
+    $('cvAlLabel').textContent = ui('filters');
     $('cvDisclaimer').textContent = ui('note');
     $('cvSheetTitle').textContent = ui('f_h'); $('cvSheetText').textContent = ui('f_p'); $('cvAlClear').textContent = ui('clear'); $('cvAlDone').textContent = ui('done');
     $('cvDietH').textContent = ui('diet_h'); $('cvAlH').textContent = ui('al_t'); $('cvIngH').textContent = ui('ing_h');
@@ -289,31 +288,10 @@
     b.setAttribute('aria-expanded', String(open));
   });
 
-  /* ── Menú de navegación a pantalla completa ── */
-  function renderMenu() {
-    var h = '<ul class="cv-m-list">' + D.sections.map(function (s) {
-      var cs = s.soon ? [] : sheetCats(s.id), many = cs.length > 1;
-      return '<li><button type="button" class="cv-m-sheet' + (s.id === cur ? ' is-on' : '') + (s.soon ? ' is-soon' : '') + (many ? ' has-subs' : '') + '"' + (many ? ' aria-expanded="false"' : '') + ' data-sec="' + s.id + '" style="--c:var(--' + s.color + ')"><span>' + esc(tx(s.title)) + '</span><span class="cv-m-side">' + (s.soon ? '<small>' + esc(ui('soon')) + '</small>' : many ? '<i aria-hidden="true"></i>' : '') + '</span></button>' +
-        (many ? '<div class="cv-m-subs">' + cs.map(function (c) { return '<button type="button" class="cv-m-cat" data-sec="' + s.id + '" data-cat="' + c.id + '">' + esc(catName(c)) + '</button>'; }).join('') + '</div>' : '') + '</li>';
-    }).join('') + '</ul>';
-    $('cvMenuBody').innerHTML = h;
-  }
-  function menuPaint(on) { var h = document.documentElement, m = document.querySelector('meta[name="theme-color"]'); h.classList.toggle('menu-open', on); if (m) { if (on) { m.dataset.was = m.content; m.content = '#f6f3ec'; } else if (m.dataset.was) m.content = m.dataset.was; } }
-  function openMenu() { renderMenu(); menuPaint(true); $('cvMenu').hidden = false; document.body.style.overflow = 'hidden'; $('cvMenuBtn').setAttribute('aria-expanded', 'true'); $('cvMenu').scrollTop = 0; $('cvMenu').focus({ preventScroll: true }); }
-  function closeMenu() { landing = false; if ($('cvMenu').hidden) return; menuPaint(false); $('cvMenu').hidden = true; document.body.style.overflow = ''; $('cvMenuBtn').setAttribute('aria-expanded', 'false'); }
   function openAl() { var d = $('cvSheet'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
   $('cvFootNav').addEventListener('click', function (e) { var b = e.target.closest('.cv-fn'); if (b && b.dataset.sec !== cur) setSheet(b.dataset.sec); else if (b) window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  $('cvMenuBtn').addEventListener('click', openMenu);
-  $('cvMenuClose').addEventListener('click', closeMenu);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
-  $('cvMenuBody').addEventListener('click', function (e) {
-    var s = e.target.closest('.cv-m-sheet'), c = e.target.closest('.cv-m-cat'), al = e.target.closest('#cvMenuAl');
-    if (s) { if (unfold(s, $('cvMenuBody'), '.cv-m-sheet')) return; closeMenu(); setSheet(s.dataset.sec); }
-    else if (c) { e.preventDefault(); closeMenu(); goCat(c.dataset.sec, c.dataset.cat); }
-    else if (al) { closeMenu(); openAl(); }
-  });
   $('cvAlBtn').addEventListener('click', openAl);
-  /* Cartas y secciones, en el desplegable de «Menú» y en el menú de bienvenida: al tocar una carta se despliegan sus secciones
+  /* Cartas y secciones, en el desplegable de «Menú»: al tocar una carta se despliegan sus secciones
      (y se pliegan las de las demás); la que solo tiene una sección, o ninguna, se abre directamente. */
   function sheetCats(id) { var pg = $('pg-' + id); return pg ? [].slice.call(pg.querySelectorAll('.cv-cat:not(.is-hidden)')) : []; }
   function catName(c) { return c.querySelector('h3').textContent; }
@@ -378,7 +356,6 @@
     if (l && l !== L) { L = l; current = ''; render(); }
   });
   function goTo(secId, itemId) {
-    closeMenu();
     if (secId !== cur) setSheet(secId);
     setTimeout(function () {
       var el = $(itemId); if (!el) return;
@@ -396,12 +373,12 @@
     function blocked(el) {
       // no se desliza dentro de fichas, menú, campos de texto ni zonas con desplazamiento horizontal propio
       if (!el || !el.closest) return false;
-      if (el.closest('dialog, .cv-menu, input, textarea, select, [contenteditable], .ap-cartbar')) return true;
+      if (el.closest('dialog, input, textarea, select, [contenteditable], .ap-cartbar')) return true;
       for (var n = el; n && n !== document.body; n = n.parentElement) { if (n.scrollWidth > n.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(n).overflowX)) return true; }
       return false;
     }
     document.addEventListener('touchstart', function (e) {
-      ok = mq.matches && e.touches.length === 1 && $('cvMenu').hidden && !blocked(e.target);
+      ok = mq.matches && e.touches.length === 1 && !blocked(e.target);
       if (!ok) return;
       var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
       if (x0 < 24) ok = false;   // el borde izquierdo es del gesto «atrás» del navegador

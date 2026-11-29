@@ -29,28 +29,22 @@ body.ap-has-cart .cv-foot { padding-bottom: calc(7rem + env(safe-area-inset-bott
 .cv-sheet .cv-fs .cv-pick { width: 100%; }
 
 /* Cuenta */
-.ap-acct { display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; margin-top: 1.4rem; padding: 1rem 0.8rem; border: 1.5px solid var(--black); background: var(--black); color: #fff; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.ap-acct span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ap-acct:active { opacity: 0.85; }
+
 .ap-in { width: 100%; padding: 0.8rem 0.7rem; border: 1.5px solid var(--black); background: #fff; color: var(--black); font: inherit; font-size: 1rem; border-radius: 0; }
 .ap-msg { min-height: 1.2rem; margin: 0.5rem 0 0; font-size: 0.85rem; color: #a02020; opacity: 1; }
 .ap-msg.is-ok { color: #1e6b2e; }
 .ap-legal { font-size: 0.78rem; }
 .ap-legal a { color: inherit; }
 .ap-link { padding: 0; border: 0; background: transparent; color: var(--black); font: inherit; font-size: 0.88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.ap-or { text-align: center; margin: 0.6rem 0; }
 
 .ap-check { display: flex; gap: 0.7rem; align-items: flex-start; margin-top: 1rem; font-size: 0.85rem; line-height: 1.4; }
 .ap-check input { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; margin-top: 0.1rem; accent-color: var(--black); }
 
 /* Botón de Google con su aspecto reconocible */
-.ap-gbtn { display: flex; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; min-height: 3rem; padding: 0.6rem 1rem; border: 1px solid #dadce0; border-radius: 4px; background: #fff; color: #3c4043; font-family: var(--display); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; }
-.ap-gbtn:active { background: #f1f3f4; }
-.ap-gbtn .ap-g { flex: 0 0 auto; }
 
 /* Títulos de los paneles: nuestra tipografía y en mayúsculas */
 #apDlg h2 { font-family: var(--display); font-size: 1.2rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-#apDlg .cv-fs h3, #apDlg .ap-sec h4 { text-transform: uppercase; }
+#apDlg .cv-fs h3{ text-transform: uppercase; }
 .ap-sech { margin: 1.4rem 0 0.2rem; padding-top: 0.8rem; border-top: 1.5px solid var(--black); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
 #apDlg select.ap-in { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, #0a0a0a 50%), linear-gradient(135deg, #0a0a0a 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 12px) 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 2rem; }
 #apDlg input.ap-in:disabled { opacity: 0.6; }
@@ -106,8 +100,6 @@ body.ap-has-cart .cv-foot { padding-bottom: calc(7rem + env(safe-area-inset-bott
 .ap-scan-frame { position: absolute; inset: 14%; border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.35); pointer-events: none; }
 .ap-scanbtn { display: block; width: 100%; margin: 0.2rem 0 0.4rem; padding: 0.6rem 0; border: 0; background: transparent; color: var(--black); font: inherit; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
 
-.ap-gwrap { display: flex; justify-content: center; min-height: 44px; margin: 0.2rem 0; }
-
 /* Ayuda: números de la propuesta */
 .ap-mac { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0.4rem 0 0.3rem; font-size: 0.82rem; }
 .ap-mac b { font-weight: 700; margin-right: 0.15rem; }
@@ -127,11 +119,10 @@ body.ap-has-cart .cv-foot { padding-bottom: calc(7rem + env(safe-area-inset-bott
 .ap-ko span { color: #b3261e; font-weight: 700; }
 .ap-tweak li { margin: 0.45rem 0; }
 .ap-tweak small { opacity: 0.75; }
-.ap-say { font-size: 0.95rem; line-height: 1.5; }
+
 .ap-warn { color: #b3261e; }
 
-.ap-est, .cv-nut-est { font-weight: 700; opacity: 0.7; }
-
+.ap-est{ font-weight: 700; opacity: 0.7; }
 
 /* Mi cuenta: historial de pedidos */
 .ap-orders { margin-top: 1rem; }
@@ -216,7 +207,7 @@ html[data-sheet="lgray"] { --sheet: var(--lgray); --ink: #0a0a0a; }
 
 /* Insignia «Vegano» (hoja) junto a High protein, siempre en la fila bajo el nombre */
 .cv-hp-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.cv-vg { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.12rem 0.45rem 0.1rem 0.35rem; border: 1.5px solid currentColor; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; line-height: 1.25; text-transform: uppercase; white-space: nowrap; }
+
 .cv-leaf { width: 0.95rem; height: 0.95rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Hoja de «vegano»: junto a los alérgenos, sin insignia */
@@ -359,11 +350,8 @@ html[data-sheet="lgray"] { --sheet: var(--lgray); --ink: #0a0a0a; }
 .ap-hdr-acct { margin-left: auto; display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0; border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 50%; background: transparent; color: #fff; -webkit-tap-highlight-color: transparent; cursor: pointer; }
 .ap-hdr-acct.is-in { background: #fff; border-color: #fff; color: var(--black); }
 .ap-hdr-acct .ap-ini { font-style: normal; font-size: 0.9rem; font-weight: 800; }
-.ap-hdr-acct + .cv-menu-btn { margin-left: 0; }
+
 /* Campos de email y de nombre igual que el botón de Google (alto, borde fino, esquinas suaves) */
-#apDlg input.ap-in.ap-in-g { height: 2.5rem; padding: 0 0.9rem; border: 1px solid #dadce0; border-radius: 4px; }
-#apDlg input.ap-in.ap-in-g:focus { border-color: var(--black); box-shadow: 0 0 0 1px var(--black); }
-.ap-gwrap { margin: 0.4rem 0 0.2rem; }
 
 /* Tutorial: desliza para cambiar de carta */
 #apTour { position: fixed; left: 0; right: 0; bottom: calc(9.2rem + env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 0 1rem; opacity: 0; transform: translateY(14px); transition: opacity 0.3s, transform 0.3s; pointer-events: none; }
@@ -391,7 +379,7 @@ html[data-sheet="lgray"] { --sheet: var(--lgray); --ink: #0a0a0a; }
 }
 @media (prefers-reduced-motion: reduce) { .cv-sheet[open], .cv-sheet[open]::backdrop { animation: none; } }
 /* Pulsaciones con respuesta, como en una app */
-.cv-solid:active, .cv-ghost:active, .ap-pm-o:active, .ap-acct:active, .ap-c-qty button:active, .ap-cartbar button:active { transform: scale(0.98); transition: transform 0.08s; }
+.cv-solid:active, .cv-ghost:active, .ap-pm-o:active, .ap-c-qty button:active, .ap-cartbar button:active { transform: scale(0.98); transition: transform 0.08s; }
 
 /* Mi cuenta */
 .ap-prof { display: flex; align-items: center; gap: 0.85rem; margin: 0.3rem 0 0.2rem; padding: 0.85rem; border: 1.5px solid var(--black); background: #faf8f3; }
@@ -418,21 +406,13 @@ html[data-sheet="lgray"] { --sheet: var(--lgray); --ink: #0a0a0a; }
 /* Todos los campos de la cuenta con el mismo aire que el del email */
 #apDlg input.ap-in, #apDlg select.ap-in { min-height: 2.75rem; border: 1px solid #c9c6bd; border-radius: 6px; }
 #apDlg input.ap-in:focus, #apDlg select.ap-in:focus { border-color: var(--black); box-shadow: 0 0 0 1px var(--black); }
-#apDlg input.ap-in.ap-in-g { min-height: 0; border-color: #dadce0; border-radius: 4px; }
-.ap-gbtn { min-height: 2.5rem; padding-top: 0.3rem; padding-bottom: 0.3rem; }
+
 #apDlg .ap-msg:empty + p { margin-top: 0.8rem; }
 #apDlg .cv-fs + .ap-msg + p, #apDlg .cv-fs + p { margin-top: 0.8rem; }
 
 /* Entrada: Google y email con exactamente el mismo ancho (el botón de Google no pasa de 400 px) */
-.ap-narrow { max-width: 400px; margin: 0 auto; }
-.ap-narrow .ap-gwrap { width: 100%; }
+
 /* Botón de Google: el provisional se ve al instante; el oficial se prepara oculto y lo sustituye cuando está listo. */
-.ap-gwrap { position: relative; }
-.ap-gbtn.ap-gwait { opacity: 0.55; cursor: progress; }
-.ap-greal { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; overflow: hidden; opacity: 0; pointer-events: none; }
-.ap-gwrap.is-ready .ap-gwait { display: none; }
-.ap-gwrap.is-ready .ap-greal { position: static; width: 100%; opacity: 1; pointer-events: auto; }
-.ap-narrow .ap-in-g { width: 100%; }
 
 /* Confirmar el pedido en 10 segundos */
 .cv-sheet p.ap-cf-p { margin: 0.3rem 0 0.8rem; font-size: 0.9rem; opacity: 0.8; }
@@ -529,6 +509,7 @@ button.ap-av:not(.has-img) { overflow: visible; }
 .ap-pm { margin-top: 0.9rem; gap: 0.6rem; }
 .ap-pm-o { padding: 1rem 1rem; }
 .cv-sheet p.ap-pm-note { margin: 0.7rem 0 0; font-size: 0.8rem; line-height: 1.4; opacity: 0.7; }
+.cv-sheet p.ap-pm-note a { color: inherit; text-underline-offset: 2px; }
 
 /* Código por email */
 
@@ -569,7 +550,7 @@ button.ap-av:not(.has-img) { overflow: visible; }
   /* La descripción de cada plato se lee al abrirlo: en la lista de un móvil pequeño solo estorba */
   .cv-i-desc:not(.cv-i-tag), .cv-i-kw { display: none; }
   /* Cabecera más baja: el recorrido ya lo dicen las píldoras, así que la miga de pan se esconde y solo queda el botón de recoger/mesa */
-  .cv-crumb-x { display: none; }
+  
   .cv-crumb-row { padding-top: 0.3rem; padding-bottom: 0.3rem; }
   .cv-item.has-thumb .cv-i-main { padding-right: 0.45rem; }
   .cv-nut { gap: 0.1rem 0.45rem; font-size: 0.68rem; }
@@ -672,7 +653,6 @@ html .cv-paper.ap-kit-shut .cv-cat .cv-item[data-off]:not([data-sold])::after { 
 html .cv-paper.ap-kit-shut .cv-cat .cv-item[data-off]:not([data-sold]) { cursor: pointer; }
 html.ap-shut .cv-item:not([data-view]) { cursor: pointer; }
 
-
 /* ── Pasada de móvil ─────────────────────────────────────────────────────────────────────────── */
 /* «Recoger» / «Mesa»: botón en píldora con icono y flecha (antes parecía un texto de estado de 20 px) */
 .ap-modebtn { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.5rem; padding: 0 0.8rem 0 0.7rem; border: 1.5px solid currentColor; border-radius: 999px; background: rgba(255, 255, 255, 0.1); text-decoration: none; }
@@ -690,24 +670,20 @@ html.ap-shut .cv-item:not([data-view]) { cursor: pointer; }
 }
 
 /* Menú de hojas: las disponibles con buen contraste; solo «Muy pronto» (Horno) va atenuado */
-.cv-m-sheet:not(.is-on) { opacity: 0.9; }
-.cv-m-sheet.is-soon { opacity: 0.38; }
-@media (max-height: 600px) { .cv-m-word { max-height: 2.6rem; width: auto; object-fit: contain; object-position: left bottom; margin-top: 0.3rem; padding-top: 0.5rem; } .cv-m-sheet { padding: 0.3rem 0 0.4rem; } .cv-menu-foot { margin-top: 0.8rem; } }
 
 /* En horizontal (poca altura): menú en dos columnas, logo pequeño y filtros con más sitio para la lista */
 @media (orientation: landscape) and (max-height: 520px) {
-  .cv-m-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.6rem; }
-  .cv-m-sheet { font-size: clamp(1.5rem, 5vw, 2.3rem); padding: 0.25rem 0 0.35rem; }
-  .cv-m-word { max-height: 1.8rem; margin-top: 0.2rem; padding-top: 0.3rem; }
-  .cv-menu { overflow-y: auto; }
-  .cv-menu-foot { margin-top: 0.5rem; }
+  
+  
+  
+  
+  
   .cv-sheet { max-height: 96vh; }
   .cv-sheet-in { padding-top: 0.55rem; padding-bottom: calc(0.55rem + env(safe-area-inset-bottom)); max-height: 96vh; }
   .cv-sheet h2 { margin: 0 0 0.25rem; padding-bottom: 0.35rem; font-size: 1rem; }
   .cv-sheet p { margin: 0 0 0.4rem; font-size: 0.76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cv-sheet-actions { margin-top: 0.35rem; padding-top: 0.45rem; }
 }
-
 
 /* «Recoger» / «Mesa» en la cabecera, junto a Filtros y Menú */
 .cv-bar-row { gap: 0.55rem; }
@@ -716,8 +692,6 @@ html.ap-shut .cv-item:not([data-view]) { cursor: pointer; }
 @media (max-width: 375px) {
   .cv-bar-row .ap-modebtn { gap: 0.35rem; padding: 0 0.55rem 0 0.5rem; }
 }
-
-
 
 /* Cerrado: tarjeta bloqueada (rayas y borde discontinuo) con su hora, pero con el título y las fotos con su contraste normal */
 .cv-cat.is-shut { margin-top: 1.4rem; padding: 0 0.9rem 0.4rem; background: color-mix(in srgb, var(--ink) 9%, transparent); border: 1.5px dashed color-mix(in srgb, var(--ink) 50%, transparent); }
@@ -730,7 +704,6 @@ html.ap-shut .cv-item:not([data-view]) { cursor: pointer; }
 .cv-item[data-off]:not([data-sold]) .cv-i-main { opacity: 1; }
 .cv-item.has-thumb[data-off]:not([data-sold]) .cv-thumb { filter: none; opacity: 1; }
 
-
 /* Más ancho útil en móvil: Ayuda más pequeña con un hueco más estrecho, y las tarjetas bloqueadas con menos relleno lateral */
 @media (max-width: 480px) {
   .cv-chef-btn { right: 0.35rem; width: 2.4rem; height: 2.4rem; }
@@ -741,7 +714,6 @@ html.ap-shut .cv-item:not([data-view]) { cursor: pointer; }
 .cv-cat.is-na, .cv-cat.is-shut { padding-left: 0; padding-right: 0; border-left: 0; border-right: 0; border-width: 1px; background: transparent; }
 .cv-cat.is-na, .cv-cat.is-shut { border-bottom: 0; padding-bottom: 0; }
 .cv-cat.is-na > .ap-hours, .cv-cat.is-shut > .ap-hours { margin-left: 0; margin-right: 0; padding-left: 0.7rem; padding-right: 0.7rem; }
-
 
 /* Lista de platos con foto (estilo carta de app moderna): foto grande a la izquierda y, a la derecha, nombre en negrita, descripción, «kcal · proteína» y precio; el «+» queda a la derecha para añadir rápido. Toda la información nutricional va en la ficha. */
 @media (min-width: 401px) and (max-width: 639px) {
@@ -816,28 +788,19 @@ html body .cv-paper > .cv-paper-in { padding-left: calc(var(--pad) + 0.15rem); p
 .cv-crumb-row { position: relative; gap: 0.6rem; }
 .cv-crumb { display: inline-flex; align-items: center; gap: 0.4rem; flex: 0 1 auto; min-width: 0; padding: 0.35rem 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
 .cv-crumb > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cv-crumb-chev { flex: none; transition: transform 0.2s; }
-.cv-crumb[aria-expanded="true"] .cv-crumb-chev { transform: rotate(180deg); }
+
 .cv-crumb-row .cv-allergy-btn { flex: none; margin-left: auto; }
 
 /* Cocina en blanco limpio (como el fondo de la web): sin el grano del papel ni la sombra del lomo */
 .cv-paper.is-paper::before, .cv-paper.is-paper::after { display: none; }
 
 /* Menú a la izquierda de la cabecera; Recoger y perfil a la derecha */
-.cv-bar-row .cv-menu-btn { margin-right: auto; }
+
 .cv-bar-row .ap-hdr-acct { margin-left: 0; }
 .cv-bar-row .ap-modebtn { margin-left: auto; margin-right: 0; }
 
-
-/* ── Inicio de sesión (más cuidado) ── */
 #apDlg .cv-sheet-in { position: relative; }
-.ap-perks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
-.ap-perks li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.34rem 0.75rem 0.34rem 0.6rem; border: 1px solid rgba(10, 10, 10, 0.22); border-radius: 999px; font-size: 0.76rem; line-height: 1; }
-.ap-perks svg { flex: none; }
-.cv-sheet .ap-gwrap, .cv-sheet .ap-gbtn { min-height: 3.2rem; }
-.ap-gbtn { border-radius: 0.7rem; border-color: rgba(10, 10, 10, 0.35); }
-.cv-sheet p.ap-or { display: flex; align-items: center; gap: 0.8rem; margin: 1.1rem 0; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; }
-.ap-or::before, .ap-or::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: 0.5; }
+
 .cv-sheet .ap-c-act.ap-act1 .cv-solid { min-height: 3.4rem; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.01em; text-transform: none; }
 
 /* Ayuda: siempre flotante abajo, con el texto «AYUDA» (nunca en la cabecera) */
@@ -849,7 +812,7 @@ html body .cv-paper > .cv-paper-in { padding-left: calc(var(--pad) + 0.15rem); p
 /* ── «Completa tu plato»: extras, acompañamientos y más proteína como fichas que se marcan con un toque ── */
 .cv-sheet .ap-xs { margin: 1.1rem 0 0.9rem; padding: 0.95rem 0.9rem 1rem; border: 1.5px solid var(--black); border-radius: 0.95rem; background: #ececea; }
 .cv-sheet h3.ap-xs-h { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.8rem; font-size: 1.05rem; font-weight: 800; letter-spacing: -0.005em; text-transform: none; }
-.ap-xs-badge { flex: none; width: 1.55rem; height: 1.55rem; display: grid; place-items: center; border-radius: 50%; background: var(--black); color: #fff; font-size: 1.1rem; font-weight: 500; line-height: 1; }
+
 .ap-xs-g + .ap-xs-g { margin-top: 0.95rem; padding-top: 0.85rem; border-top: 1px dashed rgba(10, 10, 10, 0.35); }
 .cv-sheet p.ap-xs-t { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; opacity: 1; }
 .ap-xs-ic { flex: none; }
@@ -983,7 +946,7 @@ html[data-sheet="lgray"] { --sheet: #b4b7ba; }
 
 /* Cabecera sin botón «Menú» (las cartas se eligen en «COCINA ⌄»): «Recoger / Mesa» a la izquierda y el perfil a la derecha.
    El botón sigue en la página, oculto, porque el menú de bienvenida lo usa. */
-.cv-bar-row #cvMenuBtn { display: none; }
+
 .cv-bar-row .ap-modebtn { margin-left: 0; margin-right: auto; }
 .cv-bar-row .ap-hdr-acct { margin-left: auto; }
 
@@ -1047,15 +1010,14 @@ html:has(#cvCrumbMenu:not([hidden])) { overflow: hidden; }
 .ap-when .ap-pm-note { margin: 0.5rem 0 0; }
 
 /* Al tocar una carta se despliegan sus secciones: un «+» que pasa a «−» */
-.cv-cm-subs, .cv-m-subs { display: none; }
-.cv-cm-g.is-open > .cv-cm-subs, .cv-m-list li.is-open > .cv-m-subs { display: block; }
+.cv-cm-subs{ display: none; }
+.cv-cm-g.is-open > .cv-cm-subs{ display: block; }
 .cv-cm-i i, .cv-m-side i { position: relative; flex: none; align-self: center; width: 0.95rem; height: 0.95rem; }
 .cv-cm-i i::before, .cv-cm-i i::after, .cv-m-side i::before, .cv-m-side i::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; border-top: 1.5px solid currentColor; }
 .cv-cm-i i::after, .cv-m-side i::after { transform: rotate(90deg); transition: transform 0.2s; }
-.cv-cm-i[aria-expanded="true"] i::after, .cv-m-sheet[aria-expanded="true"] i::after { transform: rotate(0deg); }
+.cv-cm-i[aria-expanded="true"] i::after{ transform: rotate(0deg); }
 .cv-cm-g.is-open > .cv-cm-i { border-bottom: 0; }
-.cv-m-subs { padding: 0 0 0.6rem; }
-.cv-m-subs .cv-m-cat { display: block; width: 100%; min-height: 2.4rem; padding: 0.2rem 0; border: 0; background: none; color: var(--black); font: inherit; font-size: 1.05rem; font-weight: 400; text-align: left; text-transform: none; cursor: pointer; }
+
 /* La hoja empieza justo debajo de la cabecera: sin franja negra entre las dos */
 .cv-stage#cvSections { padding-top: 0; }
 
@@ -1084,6 +1046,7 @@ html.ap-gate-on, html.ap-gate-on body { overflow: hidden; }
 .ap-gate-o b { display: block; font-family: var(--display); font-size: 1.35rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
 .ap-gate-o small { display: block; margin-top: 0.3rem; font-size: 0.86rem; line-height: 1.35; opacity: 0.72; }
 .ap-gate-o i { font-style: normal; font-size: 1.3rem; }
+.ap-gate-bad { margin: 0 0 1rem; font-size: 0.95rem; font-weight: 700; line-height: 1.4; color: #b3261e; }
 .ap-gate-note { margin: 1.1rem 0 0; font-size: 0.82rem; line-height: 1.4; text-align: center; color: rgba(10, 10, 10, 0.55); }
 .ap-gate-skip { align-self: center; margin-top: auto; min-height: 2.75rem; padding: 0.6rem 0.4rem 0; border: 0; background: none; color: #0a0a0a; font: inherit; font-size: 0.82rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .ap-gate, .ap-gate-o { transition: none; } }

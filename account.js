@@ -393,7 +393,7 @@
 
   window.addEventListener('pageshow', function () { busy(box.querySelector('[data-acct="google"]'), false); });
 
-  /* ── Entrada en el menú (Entrar / Mi cuenta) ── */
+  /* ── Botón de la cuenta en la cabecera ── */
   /* Foto de perfil: el cliente la guarda como imagen cuadrada pequeña (JPEG) en su perfil. Sin foto, el círculo lleva su inicial. */
   function curAvatar() { return draft && draft.avatar !== undefined ? draft.avatar : (profile && profile.avatar) || ''; }
   function avInner(src, ini) { return src ? '<img src="' + esc(src) + '" alt="">' : esc(ini); }
@@ -405,9 +405,7 @@
     return /^https:\/\/[a-z0-9.-]+\.googleusercontent\.com\//i.test(u) ? u : '';
   }
   function paintEntry() {
-    var b = document.getElementById('apAcctBtn');
     var label = S ? t('acct') + ((profile && profile.name) ? ' · ' + profile.name : '') : t('login');
-    if (b) b.innerHTML = ICON_USER + '<span>' + esc(label) + '</span>';
     var h = document.getElementById('apHdrAcct');
     if (h) {
       var ini = S && profile && profile.name ? String(profile.name).trim().charAt(0).toUpperCase() : '';
@@ -419,16 +417,12 @@
     }
   }
   function ensureEntry() {
-    var row = document.querySelector('.cv-bar-row'), mb = document.getElementById('cvMenuBtn');
-    if (row && mb && !document.getElementById('apHdrAcct')) {
+    var row = document.querySelector('.cv-bar-row');
+    if (row && !document.getElementById('apHdrAcct')) {
       var hb = document.createElement('button'); hb.type = 'button'; hb.id = 'apHdrAcct'; hb.className = 'ap-hdr-acct'; row.appendChild(hb); paintEntry();
       hb.addEventListener('click', function () { open(); });
     }
-    var body = document.getElementById('cvMenuBody'); if (!body || document.getElementById('apAcctBtn')) return;
-    var b = document.createElement('button'); b.type = 'button'; b.id = 'apAcctBtn'; b.className = 'ap-acct'; body.appendChild(b); paintEntry();
-    b.addEventListener('click', function () { var m = document.getElementById('cvMenuClose'); if (m) m.click(); open(); });
   }
-  new MutationObserver(function () { ensureEntry(); }).observe(document.getElementById('cvMenuBody'), { childList: true });
   new MutationObserver(function () { paintEntry(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   ensureEntry();
 

@@ -412,8 +412,6 @@
         '</div>' +
         (n ? '<p class="cv-fs-note">' + esc(t('filters')) + ' · <button type="button" class="cv-link" id="cvChefFilters">' + esc(t('filters_edit')) + '</button></p>' : '');
     }
-    /* En la app: complementos elegidos (acompañamiento / más proteína) que se preseleccionan al pedir. */
-    function addAttr(c) { var a = c.plan ? c.plan.add : []; return a.length ? ' data-add="' + a.map(function (x) { return x.grp + ':' + x.k; }).join(',') + '"' : ''; }
     function addonLine(c) {
       var a = c.plan ? c.plan.add : []; if (!a.length) return '';
       return '<p class="cv-pl-why">' + esc(X('Con: ', 'With: ')) + a.map(function (x) { var N = NV(x.it); return esc(x.name) + ' (+' + esc(A.money(x.price)) + (N ? ' · +' + nm(N.k) + ' kcal · +' + nm(N.p) + ' g P' : '') + ')'; }).join(' · ') + '</p>';

@@ -15,8 +15,8 @@
     el.classList.remove('is-on'); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 350);
   }
   function ready() {
-    var pg = document.getElementById('pg-kitchen'), menu = document.getElementById('cvMenu');
-    return MQ.matches && pg && !pg.hidden && menu && menu.hidden && !document.querySelector('dialog[open]') && !document.getElementById('apGate');
+    var pg = document.getElementById('pg-kitchen');
+    return MQ.matches && pg && !pg.hidden && !document.querySelector('dialog[open]') && !document.getElementById('apGate');
   }
   function show() {
     if (shown || !ready()) return; shown = true;
@@ -33,8 +33,7 @@
   }
   function check() { clearTimeout(timer); if (shown) return; timer = setTimeout(show, 1200); }
   document.addEventListener('carta:ready', check);
-  var menu = document.getElementById('cvMenu'), st = document.getElementById('cvSections');
-  if (menu) new MutationObserver(check).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+  var st = document.getElementById('cvSections');
   if (st) new MutationObserver(check).observe(st, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
   check();
 })();
