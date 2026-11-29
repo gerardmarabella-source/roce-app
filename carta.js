@@ -275,8 +275,7 @@
       [].forEach.call(document.querySelectorAll('#pg-' + cur + ' .cv-cat:not(.is-hidden)'), function (s) { if (s.getBoundingClientRect().top <= line) id = s.id; });
       if (!id) { var f = document.querySelector('#pg-' + cur + ' .cv-cat:not(.is-hidden)'); id = f ? f.id : ''; }
       current = id;
-      var c = id ? $(id) : null;
-      var ct = $('cvCrumbT'); ct.textContent = tx(secById(cur).title); if (c) { var sub = document.createElement('span'); sub.className = 'cv-crumb-sub'; sub.textContent = ' / ' + c.querySelector('h3').textContent; ct.appendChild(sub); }
+      $('cvCrumbT').textContent = document.documentElement.lang === 'en' ? 'Menu' : 'Menú';   /* el nombre de la carta ya va en la hoja */
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -293,7 +292,9 @@
   /* ── Menú de navegación a pantalla completa ── */
   function renderMenu() {
     var h = '<ul class="cv-m-list">' + D.sections.map(function (s) {
-      return '<li><button type="button" class="cv-m-sheet' + (s.id === cur ? ' is-on' : '') + (s.soon ? ' is-soon' : '') + '" data-sec="' + s.id + '" style="--c:var(--' + s.color + ')"><span>' + esc(tx(s.title)) + '</span><span class="cv-m-side">' + (s.soon ? '<small>' + esc(ui('soon')) + '</small>' : '') + '</span></button></li>';
+      var cs = s.soon ? [] : sheetCats(s.id), many = cs.length > 1;
+      return '<li><button type="button" class="cv-m-sheet' + (s.id === cur ? ' is-on' : '') + (s.soon ? ' is-soon' : '') + (many ? ' has-subs' : '') + '"' + (many ? ' aria-expanded="false"' : '') + ' data-sec="' + s.id + '" style="--c:var(--' + s.color + ')"><span>' + esc(tx(s.title)) + '</span><span class="cv-m-side">' + (s.soon ? '<small>' + esc(ui('soon')) + '</small>' : many ? '<i aria-hidden="true"></i>' : '') + '</span></button>' +
+        (many ? '<div class="cv-m-subs">' + cs.map(function (c) { return '<button type="button" class="cv-m-cat" data-sec="' + s.id + '" data-cat="' + c.id + '">' + esc(catName(c)) + '</button>'; }).join('') + '</div>' : '') + '</li>';
     }).join('') + '</ul>';
     $('cvMenuBody').innerHTML = h;
   }
@@ -306,24 +307,43 @@
   $('cvMenuClose').addEventListener('click', closeMenu);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
   $('cvMenuBody').addEventListener('click', function (e) {
-    var s = e.target.closest('.cv-m-sheet'), c = e.target.closest('a.cv-m-cat'), al = e.target.closest('#cvMenuAl');
-    if (s) { closeMenu(); setSheet(s.dataset.sec); }
-    else if (c) { e.preventDefault(); closeMenu(); var t = $(c.dataset.cat); if (t) { openCat(t); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+    var s = e.target.closest('.cv-m-sheet'), c = e.target.closest('.cv-m-cat'), al = e.target.closest('#cvMenuAl');
+    if (s) { if (unfold(s, $('cvMenuBody'), '.cv-m-sheet')) return; closeMenu(); setSheet(s.dataset.sec); }
+    else if (c) { e.preventDefault(); closeMenu(); goCat(c.dataset.sec, c.dataset.cat); }
     else if (al) { closeMenu(); openAl(); }
   });
   $('cvAlBtn').addEventListener('click', openAl);
-  /* Desplegable en la miga de pan («COCINA / TOSTADAS ▾»): cambiar de carta sin tener que deslizar ni abrir el menú */
+  /* Cartas y secciones, en el desplegable de «Menú» y en el menú de bienvenida: al tocar una carta se despliegan sus secciones
+     (y se pliegan las de las demás); la que solo tiene una sección, o ninguna, se abre directamente. */
+  function sheetCats(id) { var pg = $('pg-' + id); return pg ? [].slice.call(pg.querySelectorAll('.cv-cat:not(.is-hidden)')) : []; }
+  function catName(c) { return c.querySelector('h3').textContent; }
+  /* Pie del menú: idioma y enlaces legales, siempre abajo del todo. */
+  function menuFoot() {
+    return '<div class="cv-cm-foot"><div class="cv-cm-lang lang-switch" role="group" aria-label="Idioma / Language">' + ['es', 'en'].map(function (l) {
+      return '<button type="button" data-lang="' + l + '" class="' + (L === l ? 'is-active' : '') + '" aria-current="' + (L === l) + '">' + l.toUpperCase() + '</button>';
+    }).join('') + '</div><nav class="cv-cm-legal">' + legalHtml() + '</nav></div>';
+  }
   function crumbMenu(on) {
     var m = $('cvCrumbMenu'), b = $('cvCrumb');
     if (on) {
       m.innerHTML = D.sections.map(function (s) {
-        var pg = $('pg-' + s.id), cs = pg ? [].slice.call(pg.querySelectorAll('.cv-cat:not(.is-hidden)')) : [], many = cs.length > 1 && !s.soon, open = false;   /* siempre plegado al abrir: la persona despliega la carta que quiera */
-        return '<div class="cv-cm-g' + (open ? ' is-open' : '') + '"><div class="cv-cm-row"><button type="button" role="menuitem" class="cv-cm-i' + (s.id === cur ? ' is-on' : '') + (s.soon ? ' is-soon' : '') + '" data-sec="' + s.id + '"><span>' + esc(tx(s.title)) + '</span>' + (s.soon ? '<small>' + esc(ui('soon')) + '</small>' : '') + '</button>' +
-          (many ? '<button type="button" class="cv-cm-x" aria-label="' + esc(tx(s.title)) + '" aria-expanded="' + open + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' : '') + '</div>' +
-          (many ? '<div class="cv-cm-sub">' + cs.map(function (c) { return '<button type="button" role="menuitem" class="cv-cm-s" data-sec="' + s.id + '" data-cat="' + c.id + '">' + esc(c.querySelector('h3').textContent) + '</button>'; }).join('') + '</div>' : '') + '</div>';
-      }).join('');
+        var here = s.id === cur, cs = s.soon ? [] : sheetCats(s.id), many = cs.length > 1, open = here && many;
+        return '<div class="cv-cm-g' + (open ? ' is-open' : '') + '"><button type="button" role="menuitem" class="cv-cm-i' + (s.soon ? ' is-soon' : '') + (many ? ' has-subs' : '') + '"' + (here ? ' aria-current="true"' : '') + (many ? ' aria-expanded="' + open + '"' : '') + ' data-sec="' + s.id + '"><span>' + esc(tx(s.title)) + '</span>' + (s.soon ? '<small>' + esc(ui('soon')) + '</small>' : many ? '<i aria-hidden="true"></i>' : '') + '</button>' +
+          (many ? '<div class="cv-cm-subs">' + cs.map(function (c) { return '<button type="button" role="menuitem" class="cv-cm-c' + (here && c.id === current ? ' is-on' : '') + '" data-sec="' + s.id + '" data-cat="' + c.id + '">' + esc(catName(c)) + '</button>'; }).join('') + '</div>' : '') + '</div>';
+      }).join('') + menuFoot();
     }
+    if (on) m.style.setProperty('--cm-top', Math.round($('top').getBoundingClientRect().bottom) + 'px');   // justo bajo la cabecera
     m.hidden = !on; b.setAttribute('aria-expanded', String(!!on));
+    if (on) m.scrollTop = 0;
+  }
+  /* Abre la carta tocada y cierra las demás; devuelve false si no tiene nada que desplegar. */
+  function unfold(item, box, rowSel) {
+    if (!item.classList.contains('has-subs')) return false;
+    var g = item.parentNode, open = !g.classList.contains('is-open');
+    [].forEach.call(box.querySelectorAll('.is-open'), function (x) { x.classList.remove('is-open'); var r = x.querySelector(rowSel); if (r) r.setAttribute('aria-expanded', 'false'); });
+    g.classList.toggle('is-open', open); item.setAttribute('aria-expanded', String(open));
+    if (open) setTimeout(function () { item.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 30);
+    return true;
   }
   function goCat(sec, catId) {
     if (sec !== cur) setSheet(sec);
@@ -331,11 +351,13 @@
   }
   $('cvCrumb').addEventListener('click', function (e) { e.stopPropagation(); crumbMenu($('cvCrumbMenu').hidden); });
   $('cvCrumbMenu').addEventListener('click', function (e) {
+    var lg = e.target.closest('[data-lang]');
+    if (lg) { e.stopPropagation(); if (window.ROCE_I18N) window.ROCE_I18N.setLang(lg.dataset.lang); setTimeout(function () { crumbMenu(true); }, 0); return; }   // el menú sigue abierto, ya traducido
     e.stopPropagation();
-    var x = e.target.closest('.cv-cm-x'), sub = e.target.closest('.cv-cm-s'), i = e.target.closest('.cv-cm-i');
-    if (x) { var g = x.closest('.cv-cm-g'), on = !g.classList.contains('is-open'); g.classList.toggle('is-open', on); x.setAttribute('aria-expanded', String(on)); return; }
+    var sub = e.target.closest('.cv-cm-c'), i = e.target.closest('.cv-cm-i');
     if (sub) { crumbMenu(false); goCat(sub.dataset.sec, sub.dataset.cat); return; }
-    if (!i) return; crumbMenu(false); if (i.dataset.sec !== cur) setSheet(i.dataset.sec); else window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!i || unfold(i, $('cvCrumbMenu'), '.cv-cm-i')) return;
+    crumbMenu(false); if (i.dataset.sec !== cur) setSheet(i.dataset.sec); else window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   document.addEventListener('click', function (e) { if (!$('cvCrumbMenu').hidden && !e.target.closest('#cvCrumbMenu')) crumbMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') crumbMenu(false); });
@@ -394,6 +416,6 @@
     }, { passive: true });
   })();
   render();
-  if (landing) openMenu();
+  /* Sin menú de bienvenida: tras «¿Cómo lo quieres?» se ve directamente la carta (las demás, en «Menú»). */
   document.dispatchEvent(new Event('carta:ready'));
 })();

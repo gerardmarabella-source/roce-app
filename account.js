@@ -6,10 +6,10 @@
   var B = window.ROCE_BACKEND, KEY = 'roce_app_session';
   var PROVIDERS = { google: true };      // proveedores sociales activados en Supabase → Authentication → Providers
   var UI = {
-    es: { acct: 'Mi cuenta', login: 'Iniciar sesión', edit_s: 'Editar', photo_change: 'Cambiar foto', photo_add: 'Añadir foto', photo_rm: 'Quitar', photo_h: 'Foto de perfil', crop_p: 'Arrastra la foto para encuadrarla. Amplía con el control o pellizcando.', crop_center: 'Centrar', crop_ok: 'Usar foto', crop_err: 'No hemos podido abrir esa imagen.', crop_zoom: 'Zoom', login_h: 'Inicia sesión', login_p: 'Te enviamos un código a tu email. Sin contraseñas.', email: 'Tu email', send: 'Enviar código', code_h: 'Introduce el código', code_p: 'Te lo hemos enviado a', code: 'Código', enter: 'Entrar', other: 'Cambiar email', resend: 'Reenviar código',
+    es: { acct: 'Mi cuenta', login: 'Iniciar sesión', edit_s: 'Editar', photo_change: 'Cambiar foto', photo_add: 'Añadir foto', photo_rm: 'Quitar', photo_h: 'Foto de perfil', crop_p: 'Arrastra la foto para encuadrarla. Amplía con el control o pellizcando.', crop_center: 'Centrar', crop_ok: 'Usar foto', crop_err: 'No hemos podido abrir esa imagen.', crop_zoom: 'Zoom', login_h: 'Inicia sesión', hi_h: 'Hola.', hi_p: 'Entra para pedir y ver tus pedidos.', with_email: 'Continuar con email', email_h: 'Tu email', login_p: 'Te enviaremos un código de 6 cifras. Sin contraseñas.', checking: 'Comprobando…', resend_in: 'Reenviar código en', spam: '¿No llega? Mira en spam. Caduca en 10 minutos.', guest_t: '¿Cómo te llamas?', email: 'Tu email', send: 'Enviar código', code_h: 'Introduce el código', code_p: 'Enviado a', code: 'Código', enter: 'Entrar', other: 'Cambiar email', resend: 'Reenviar código',
       google: 'Continuar con Google', or: 'o', back_menu: 'Volver a la carta', orders_h: 'Mis pedidos', orders_none: 'Todavía no has hecho ningún pedido.', orders_err: 'No hemos podido cargar tus pedidos.', o_mesa: 'A mesa', o_pick: 'Recoger', o_paytable: 'Pago en mesa', o_st_paid: 'Recibido', o_st_preparing: 'En preparación', o_st_ready: 'Listo', o_st_served: 'Servido', o_st_cancelled: 'Anulado', o_refunded: 'Devuelto', o_refunded_part: 'Devuelto', help_h: '¿Necesitas ayuda?', help_p: 'Escríbenos y te ayudamos con tu pedido.', help_wa: 'WhatsApp', help_mail: 'Email', help_order: 'Ayuda con este pedido', help_msg: function (r) { return 'Hola, necesito ayuda con mi pedido ' + r; }, help_msg0: 'Hola, necesito ayuda con la app de ROCE.', guest: 'Continuar sin cuenta', guest_h: 'Continuar sin cuenta', guest_p: 'Solo necesitamos tu nombre para avisarte cuando tu pedido esté listo. No creamos ninguna cuenta ni te pedimos el email.', guest_name: 'Tu nombre', guest_go: 'Continuar', back: 'Volver', err_name: 'Escribe tu nombre.', err_guest: 'No hemos podido continuar sin cuenta. Inténtalo de nuevo o entra con tu email.', guest_tag: 'Pedido sin cuenta', prof_h: 'Completa tu perfil', prof_p: 'Cuéntanos un poco sobre ti para atenderte mejor y avisarte cuando tu pedido esté listo. Lo marcado con * es obligatorio.', name: 'Nombre', phone: 'Teléfono (opcional)', mkt: 'Quiero recibir novedades y ventajas de ROCE por email (puedes darte de baja cuando quieras).',
       save: 'Guardar', add_mail: 'Añadir mi email', add_mail_p: 'Esta cuenta no tiene email. Te enviamos un código para confirmarlo y así podrás entrar desde cualquier móvil; no pierdes lo que has escrito.', hello: 'Hola', sec_gen: 'General', sec_contact: 'Contacto', sec_comm: 'Comunicaciones', sec_bill: 'Facturación', sec_acct: 'Cuenta', last: 'Apellidos', birthday: 'Cumpleaños', gender: 'Género (para conocerte mejor)', g_m: 'Masculino', g_f: 'Femenino', g_o: 'Otro', g_n: 'Prefiero no decirlo', postal: 'Código postal', diet: 'Dieta', d_none: 'Ninguna', d_veg: 'Vegetariana', d_vegan: 'Vegana', d_pesc: 'Pescetariana', d_gf: 'Sin gluten', d_lf: 'Sin lactosa', d_keto: 'Keto', allergies: 'Alergias e intolerancias', email_ro: 'Email', mk_email: 'Quiero recibir novedades y ventajas de ROCE por email.', mk_wa: 'Quiero recibir novedades y ventajas de ROCE por WhatsApp.', heard: 'Cómo nos conociste', h_ig: 'Instagram', h_gg: 'Google', h_fr: 'Un amigo', h_walk: 'Pasaba por la puerta', h_ev: 'Un evento de ROCE', h_other: 'Otro', pick: 'Elige', bill_note: 'Solo si quieres factura con datos de empresa.', bill_name: 'Razón social', bill_tax: 'NIF / CIF', bill_addr: 'Dirección fiscal', bill_cp: 'Código postal', bill_city: 'Ciudad', err_phone: 'Añade un teléfono válido para guardar tu perfil (solo lo usamos para avisarte de tus pedidos).', saved: 'Cambios guardados', photo_saved: 'Foto guardada', photo_e_row: 'No encontramos tu perfil. Guarda primero tu nombre y teléfono y vuelve a intentarlo.', photo_e_sess: 'Tu sesión ha caducado. Cierra sesión, vuelve a entrar y repite la foto.', photo_e_big: 'No hemos podido guardar esta foto. Prueba con otra o repite el encuadre.', photo_e_gen: 'No se ha podido guardar la foto', del: 'Eliminar cuenta', del_h: '¿Eliminar tu cuenta?', del_p: 'Borraremos tu perfil y tu acceso. Tus pedidos se conservan sin datos personales (obligación fiscal). No se puede deshacer.', del_yes: 'Sí, eliminar', back: 'Volver', hello2: 'Hola', logout: 'Cerrar sesión', edit: 'Editar perfil', close: 'Cerrar', legal: 'Al continuar aceptas nuestra', privacy: 'política de privacidad', err_email: 'Escribe un email válido.', err_code: 'El código no es válido o ha caducado.', err_send: 'No hemos podido enviar el código. Inténtalo de nuevo en un minuto.', err_google: 'No hemos podido entrar con Google. Inténtalo de nuevo o usa el código por email.', err_name: 'Escribe tu nombre.', err_net: 'Sin conexión. Inténtalo de nuevo.', sent: 'Código enviado.', ok_in: 'Sesión iniciada.' },
-    en: { acct: 'My account', login: 'Sign in', edit_s: 'Edit', photo_change: 'Change photo', photo_add: 'Add photo', photo_rm: 'Remove', photo_h: 'Profile photo', crop_p: 'Drag the photo to frame it. Zoom with the slider or by pinching.', crop_center: 'Center', crop_ok: 'Use photo', crop_err: "We couldn't open that image.", crop_zoom: 'Zoom', login_h: 'Sign in', login_p: "We'll email you a code. No passwords.", email: 'Your email', send: 'Send code', code_h: 'Enter the code', code_p: 'We sent it to', code: 'Code', enter: 'Sign in', other: 'Change email', resend: 'Resend code',
+    en: { acct: 'My account', login: 'Sign in', edit_s: 'Edit', photo_change: 'Change photo', photo_add: 'Add photo', photo_rm: 'Remove', photo_h: 'Profile photo', crop_p: 'Drag the photo to frame it. Zoom with the slider or by pinching.', crop_center: 'Center', crop_ok: 'Use photo', crop_err: "We couldn't open that image.", crop_zoom: 'Zoom', login_h: 'Sign in', hi_h: 'Hi.', hi_p: 'Sign in to order and see your orders.', with_email: 'Continue with email', email_h: 'Your email', login_p: "We'll send you a 6-digit code. No passwords.", checking: 'Checking…', resend_in: 'Resend code in', spam: 'Not there? Check spam. It expires in 10 minutes.', guest_t: "What's your name?", email: 'Your email', send: 'Send code', code_h: 'Enter the code', code_p: 'Sent to', code: 'Code', enter: 'Sign in', other: 'Change email', resend: 'Resend code',
       google: 'Continue with Google', or: 'or', back_menu: 'Back to the menu', orders_h: 'My orders', orders_none: "You haven't placed any orders yet.", orders_err: "We couldn't load your orders.", o_mesa: 'Table', o_pick: 'Pickup', o_paytable: 'Pay at the table', o_st_paid: 'Received', o_st_preparing: 'Preparing', o_st_ready: 'Ready', o_st_served: 'Served', o_st_cancelled: 'Cancelled', o_refunded: 'Refunded', o_refunded_part: 'Refunded', help_h: 'Need help?', help_p: 'Message us and we will help you with your order.', help_wa: 'WhatsApp', help_mail: 'Email', help_order: 'Help with this order', help_msg: function (r) { return 'Hi, I need help with my order ' + r; }, help_msg0: 'Hi, I need help with the ROCE app.', guest: 'Continue without an account', guest_h: 'Continue without an account', guest_p: "We only need your name to let you know when your order is ready. We don't create an account or ask for your email.", guest_name: 'Your name', guest_go: 'Continue', back: 'Back', err_name: 'Enter your name.', err_guest: "We couldn't continue without an account. Try again or sign in with your email.", guest_tag: 'Order without an account', prof_h: 'Complete your profile', prof_p: 'Tell us a bit about you so we can serve you better and let you know when your order is ready. Fields marked * are required.', name: 'Name', phone: 'Phone (optional)', mkt: 'I want to receive ROCE news and perks by email (unsubscribe any time).',
       save: 'Save', add_mail: 'Add my email', add_mail_p: "This account has no email. We'll send you a code to confirm it so you can sign in from any phone; what you've typed is kept.", hello: 'Hi', sec_gen: 'General', sec_contact: 'Contact', sec_comm: 'Communications', sec_bill: 'Billing', sec_acct: 'Account', last: 'Last name', birthday: 'Birthday', gender: 'Gender (to know you better)', g_m: 'Male', g_f: 'Female', g_o: 'Other', g_n: 'Prefer not to say', postal: 'Postcode', diet: 'Diet', d_none: 'None', d_veg: 'Vegetarian', d_vegan: 'Vegan', d_pesc: 'Pescatarian', d_gf: 'Gluten-free', d_lf: 'Lactose-free', d_keto: 'Keto', allergies: 'Allergies and intolerances', email_ro: 'Email', mk_email: 'I want to receive ROCE news and perks by email.', mk_wa: 'I want to receive ROCE news and perks by WhatsApp.', heard: 'How did you find us', h_ig: 'Instagram', h_gg: 'Google', h_fr: 'A friend', h_walk: 'Walked past', h_ev: 'A ROCE event', h_other: 'Other', pick: 'Choose', bill_note: 'Only if you want an invoice with company details.', bill_name: 'Company name', bill_tax: 'Tax ID', bill_addr: 'Billing address', bill_cp: 'Postcode', bill_city: 'City', err_phone: 'Add a valid phone number to save your profile (we only use it to tell you about your orders).', saved: 'Changes saved', photo_saved: 'Photo saved', photo_e_row: "We can't find your profile. Save your name and phone first and try again.", photo_e_sess: 'Your session has expired. Sign out, sign in again and retry the photo.', photo_e_big: "We couldn't save this photo. Try another one or frame it again.", photo_e_gen: "Couldn't save the photo", del: 'Delete account', del_h: 'Delete your account?', del_p: "We'll delete your profile and access. Your orders are kept without personal data (tax requirement). This can't be undone.", del_yes: 'Yes, delete', back: 'Back', hello2: 'Hi', logout: 'Sign out', edit: 'Edit profile', close: 'Close', legal: 'By continuing you accept our', privacy: 'privacy policy', err_email: 'Enter a valid email.', err_code: 'The code is invalid or has expired.', err_send: "We couldn't send the code. Try again in a minute.", err_google: "We couldn't sign you in with Google. Try again or use the email code.", err_name: 'Enter your name.', err_net: 'No connection. Try again.', sent: 'Code sent.', ok_in: 'Signed in.' }
   };
@@ -26,6 +26,9 @@
       .then(function (r) { return r.text().then(function (x) { var j = {}; try { j = x ? JSON.parse(x) : {}; } catch (e) {} if (!r.ok) { var e = new Error(j.msg || j.message || j.error_description || ('http_' + r.status)); e.status = r.status; e.body = j; throw e; } return j; }); });
   }
   var S = load();
+  function jwtData(tok) { try { var p = String(tok).split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); while (p.length % 4) p += '='; return JSON.parse(decodeURIComponent(escape(atob(p)))); } catch (e) { return {}; } }
+  /* Vuelta de Google: la sesión ya la guarda el script de index.html; aquí solo se mira si acaba de volver, para seguir donde estaba. */
+  var back = ''; try { back = sessionStorage.getItem('roce_oauth') || ''; sessionStorage.removeItem('roce_oauth'); } catch (e) {}
   function session() {
     if (!S) return Promise.resolve(null);
     if (S.expires_at - Date.now() > 60000) return Promise.resolve(S);
@@ -81,80 +84,51 @@
     if (e) { e.classList.add('is-err'); try { e.scrollIntoView({ block: 'center', behavior: 'smooth' }); e.focus({ preventScroll: true }); } catch (x) { /* sin scroll */ } }
   }
   document.addEventListener('input', function (e) { if (e.target && e.target.classList && e.target.classList.contains('is-err')) e.target.classList.remove('is-err'); });
-  function busy(b, on) { if (b) { b.disabled = !!on; } }
+  function busy(b, on) { if (b) { b.disabled = !!on; b.classList.toggle('is-busy', !!on); b.setAttribute('aria-busy', on ? 'true' : 'false'); } }
   var legal = function () { return '<p class="ap-legal">' + t('legal') + ' <a href="https://roce.es/privacidad.html" target="_blank" rel="noopener">' + t('privacy') + '</a>.</p>'; };
 
-  /* ── Google Identity: botón oficial y sesión por ID token (no se pasa por la dirección de Supabase) ── */
-  var GOOGLE_CLIENT_ID = '342743655164-drjos8bvobvaffasu0toefbopi72fh0h.apps.googleusercontent.com';
-  var gsiP = null;
-  function loadGsi() {
-    if (window.google && window.google.accounts && window.google.accounts.id) return Promise.resolve();
-    if (gsiP) return gsiP;
-    gsiP = new Promise(function (res, rej) {
-      var el = document.createElement('script'); el.src = 'https://accounts.google.com/gsi/client'; el.async = true; el.defer = true;
-      el.onload = function () { res(); }; el.onerror = function () { gsiP = null; rej(new Error('gsi')); }; document.head.appendChild(el);
-      setTimeout(function () { if (!(window.google && window.google.accounts)) { gsiP = null; rej(new Error('gsi_timeout')); } }, 6000);
-    });
-    return gsiP;
-  }
-  function randHex(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return [].map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
-  function sha256Hex(txt) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)).then(function (h) { return [].map.call(new Uint8Array(h), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
-  function onGoogleCredential(cred, raw) {
-    msg(t('ok_in'), true);
-    api('/auth/v1/token?grant_type=id_token', { provider: 'google', id_token: cred, nonce: raw })
-      .then(function (r) { S = fromTokens(r); store(S); return afterLogin(); })
-      .catch(function () { msg(t('err_google')); });
-  }
-  /* El botón de Google tarda en llegar (hay que bajar su librería y su marco). Mientras, se ve ya uno igual, atenuado, y se cambia por el
-     oficial cuando está listo. Si Google no carga, queda un botón propio que entra por redirección. */
+  /* Botón propio de Google: se va a su pantalla y vuelve con la sesión (ver «Vuelta de Google» arriba). */
   function gBtn(attrs) { return '<button type="button" ' + attrs + '><svg class="ap-g" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>' + t('google') + '</span></button>'; }
-  function renderGoogle() {
-    var host = document.getElementById('apGoogle'); if (!host) return;
-    host.innerHTML = gBtn('class="ap-gbtn ap-gwait" disabled aria-busy="true"') + '<div class="ap-greal"></div>';
-    var real = host.querySelector('.ap-greal');
-    function fallback() { host.classList.remove('is-ready'); host.innerHTML = gBtn('class="ap-gbtn" data-acct="google"'); }
-    function ready() { if (host.isConnected) host.classList.add('is-ready'); }
-    function watch() {
-      var t0 = Date.now();
-      (function look() {
-        if (!host.isConnected || host.classList.contains('is-ready')) return;
-        var f = real.querySelector('iframe');
-        if (f) { f.addEventListener('load', ready); setTimeout(ready, 1200); return; }
-        if (Date.now() - t0 > 3000) { if (real.firstChild) ready(); else fallback(); return; }
-        setTimeout(look, 80);
-      })();
-    }
-    loadGsi().then(function () {
-      var raw = randHex(16);
-      return sha256Hex(raw).then(function (hash) {
-        window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, nonce: hash, callback: function (r) { if (r && r.credential) onGoogleCredential(r.credential, raw); }, auto_select: false, cancel_on_tap_outside: true, itp_support: true });
-        var w = Math.max(200, Math.min(400, Math.round(host.getBoundingClientRect().width || 300)));
-        window.google.accounts.id.renderButton(real, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', logo_alignment: 'left', width: w, locale: L() });
-        watch();
-      });
-    }).catch(fallback);
+  /* Entrar: una sola columna, todo del mismo ancho y alto. Arriba, volver (si hay paso anterior) y cerrar. */
+  var MAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/, CODE_LEN = 6;
+  function ico(d, n) { return '<svg viewBox="0 0 24 24" width="' + (n || 20) + '" height="' + (n || 20) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  function authShow(backAct, body) {
+    show('<div class="au"><div class="au-nav">' + (backAct ? '<button type="button" class="au-ic" data-acct="' + backAct + '" aria-label="' + t('back') + '">' + ico('<path d="M15 5l-7 7 7 7"/>') + '</button>' : '<span></span>') +
+      '<button type="button" class="au-ic" data-acct="close" aria-label="' + t('close') + '">' + ico('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div>' + body + '</div>');
   }
-  /* Se va pidiendo a Google en cuanto la persona muestra que va a entrar (toca su cuenta, el carrito o «Añadir»), no al abrir la app. */
-  document.addEventListener('pointerdown', function (e) {
-    if (S || !PROVIDERS.google || !e.target.closest || !e.target.closest('#apHdrAcct, #apAcctBtn, #apCartOpen, [data-addcart]')) return;
-    loadGsi().catch(function () {});
-  }, { capture: true, passive: true });
-
+  function head(title, sub) { return '<h2>' + title + '</h2>' + (sub ? '<p class="au-sub">' + sub + '</p>' : ''); }
+  var MSG = '<p class="ap-msg" id="apAcMsg" role="status" aria-live="polite"></p>';
+  function guestLink() { return after ? '<button type="button" class="au-text" data-acct="guest">' + esc(t('guest')) + '</button>' : ''; }
+  /* El botón principal se enciende solo cuando el campo ya vale; con Intro en el teclado se pulsa. */
+  function wire(input, btn, ok) {
+    if (!input || !btn) return;
+    function sync() { if (!btn.classList.contains('is-busy')) btn.disabled = !ok(input.value); }
+    input.addEventListener('input', function () { msg(''); sync(); });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); btn.click(); } });
+    sync();
+  }
+  /* Primero se elige cómo entrar (Google o email); el email se escribe en un segundo paso. */
   function viewLogin() {
-    var soc = '';
-    if (PROVIDERS.google) soc += '<div class="ap-gwrap" id="apGoogle"></div>';
-    show('<button type="button" class="ap-lg-x" data-acct="close" aria-label="' + t('close') + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 class="ap-c-h ap-lg-h">' + t('login_h') + '</h2><div class="cv-sheet-body"><div class="ap-narrow"><p class="ap-lg-p">' + t('login_p') + '</p>' + (soc ? soc + '<p class="ap-or"><span>' + t('or') + '</span></p>' : '') +
-      '<section class="cv-fs ap-lg-f"><label for="apAcEmail">' + t('email') + '</label><div class="ap-lg-in"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><input class="ap-in ap-in-g" id="apAcEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="nombre@email.com" enterkeyhint="send" value="' + esc(state.email) + '"></div></section><p class="ap-msg" id="apAcMsg"></p>' + legal() + '</div></div>' +
-      '<div class="cv-sheet-actions ap-c-act ap-act1"><button type="button" class="cv-solid" data-acct="send">' + t('send') + '</button></div>');
-    if (PROVIDERS.google) renderGoogle();
-    if (after) { var gb = box.querySelector('.ap-narrow'); if (gb) { var gp = document.createElement('p'); gp.className = 'ap-guest'; gp.innerHTML = '<button type="button" class="ap-link" data-acct="guest">' + esc(t('guest')) + '</button>'; gb.appendChild(gp); } }
+    if (PROVIDERS.google && !state.emailStep) {
+      authShow('', head(t('login_h'), t('hi_p')) + gBtn('class="au-btn is-light" data-acct="google"') +
+        '<button type="button" class="au-btn" data-acct="emailstep">' + ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>') + '<span>' + t('with_email') + '</span></button>' + guestLink() + MSG + legal());
+      return;
+    }
+    authShow(PROVIDERS.google ? 'loginback' : '', head(t('email_h'), t('login_p')) +
+      '<input class="au-field" id="apAcEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="nombre@email.com" aria-label="' + t('email') + '" enterkeyhint="send" value="' + esc(state.email) + '">' + MSG +
+      '<button type="button" class="au-btn" data-acct="send">' + t('send') + '</button>' + (PROVIDERS.google ? '' : guestLink()) + legal());
+    var m = document.getElementById('apAcEmail');
+    wire(m, box.querySelector('[data-acct="send"]'), function (v) { return MAIL_RE.test(v.trim()); });
+    if (m) m.focus();   // en el mismo toque: así el iPhone abre el teclado
   }
   /* Pedir sin cuenta: sesión anónima de Supabase (usuario sin email) + solo el nombre. El pedido y el pago funcionan igual que con cuenta. */
   function viewGuest() {
-    show('<h2 class="ap-c-h">' + t('guest_h') + '</h2><div class="cv-sheet-body"><div class="ap-narrow"><p>' + t('guest_p') + '</p>' +
-      '<section class="cv-fs"><h3>' + t('guest_name') + '</h3><input class="ap-in ap-in-g" id="apGuestName" autocomplete="given-name" maxlength="80" value="' + esc(state.gname || (profile && profile.name) || '') + '"></section><p class="ap-msg" id="apAcMsg"></p>' + legal() + '</div></div>' +
-      '<div class="cv-sheet-actions ap-c-act"><button type="button" class="cv-ghost" data-acct="guestback">' + t('back') + '</button><button type="button" class="cv-solid" data-acct="guestgo">' + t('guest_go') + '</button></div>');
-    var gi = document.getElementById('apGuestName'); if (gi) setTimeout(function () { gi.focus(); }, 50);
+    authShow('guestback', head(t('guest_t'), t('guest_p')) +
+      '<input class="au-field" id="apGuestName" autocomplete="given-name" maxlength="80" placeholder="' + t('guest_name') + '" aria-label="' + t('guest_name') + '" enterkeyhint="done" value="' + esc(state.gname || (profile && profile.name) || '') + '">' + MSG +
+      '<button type="button" class="au-btn" data-acct="guestgo">' + t('guest_go') + '</button>' + legal());
+    var gi = document.getElementById('apGuestName');
+    wire(gi, box.querySelector('[data-acct="guestgo"]'), function (v) { return v.trim().length >= 2; });
+    if (gi) gi.focus();
   }
   function guestGo(btn) {
     var name = ((document.getElementById('apGuestName') || {}).value || '').trim();
@@ -166,26 +140,42 @@
       .then(function () { if (dlg.open) dlg.close(); var cb = after; after = null; paintEntry(); if (cb) cb(); })
       .catch(function () { msg(t('err_guest')); busy(btn, false); });
   }
+  /* Código: seis casillas sobre un único campo (así funciona el autorrelleno del iPhone y pegar). Al escribir la sexta cifra se entra solo. */
   function viewCode() {
-    var mail = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>';
-    show('<h2 class="ap-c-h">' + t('code_h') + '</h2><div class="cv-sheet-body"><div class="ap-narrow"><div class="ap-mail">' + mail + '<p>' + t('code_p') + ' <b>' + esc(state.email) + '</b></p></div>' +
-      '<section class="cv-fs"><h3>' + t('code') + '</h3><input class="ap-in ap-in-g ap-code" id="apAcCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*" enterkeyhint="done" placeholder="······"></section><p class="ap-msg" id="apAcMsg"></p>' +
-      '<p class="ap-resend"><button type="button" class="ap-link" data-acct="resend" id="apResend">' + t('resend') + '</button> · <button type="button" class="ap-link" data-acct="other">' + t('other') + '</button></p></div></div>' +
-      '<div class="cv-sheet-actions ap-c-act"><button type="button" class="cv-ghost" data-acct="close">' + t('close') + '</button><button type="button" class="cv-solid" data-acct="verify">' + t('enter') + '</button></div>');
-    var c = document.getElementById('apAcCode');
+    authShow('other', head(t('code_h'), t('code_p') + ' <b>' + esc(state.email) + '</b>') +
+      '<div class="au-code" id="auCode"><input id="apAcCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" enterkeyhint="done" aria-label="' + t('code') + '">' + new Array(CODE_LEN + 1).join('<span aria-hidden="true"></span>') + '</div>' + MSG +
+      '<button type="button" class="au-btn" data-acct="verify">' + t('enter') + '</button>' +
+      '<button type="button" class="au-text" data-acct="resend" id="apResend">' + t('resend') + '</button><p class="au-note">' + t('spam') + '</p>');
+    var c = document.getElementById('apAcCode'), btn = box.querySelector('[data-acct="verify"]');
     if (c) {
-      setTimeout(function () { c.focus(); }, 50);
-      /* Con Intro en el teclado del móvil se entra directamente. */
-      c.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var b = box.querySelector('[data-acct="verify"]'); if (b) b.click(); } });
+      wire(c, btn, function (v) { return v.length === CODE_LEN; });
+      c.addEventListener('input', function () {
+        var v = c.value.replace(/\D/g, '').slice(0, CODE_LEN); if (v !== c.value) c.value = v;
+        paintCode(); btn.disabled = v.length !== CODE_LEN || btn.classList.contains('is-busy');
+        if (v.length === CODE_LEN) btn.click();
+      });
+      c.addEventListener('focus', paintCode); c.addEventListener('blur', paintCode);
+      c.focus(); paintCode();
     }
-    var rb = document.getElementById('apResend'), left = 30, label = rb ? rb.textContent : '';
-    if (rb) {
-      rb.disabled = true; rb.textContent = label + ' (' + left + ')';
-      var tm = setInterval(function () {
-        var el = document.getElementById('apResend'); if (!el) { clearInterval(tm); return; }
-        left--; if (left <= 0) { clearInterval(tm); el.disabled = false; el.textContent = label; } else el.textContent = label + ' (' + left + ')';
-      }, 1000);
-    }
+    resendTimer();
+  }
+  function paintCode() {
+    var c = document.getElementById('apAcCode'); if (!c) return;
+    var cells = c.parentNode.querySelectorAll('span'), v = c.value, on = document.activeElement === c;
+    for (var k = 0; k < cells.length; k++) { cells[k].textContent = v.charAt(k); cells[k].classList.toggle('is-cur', on && k === Math.min(v.length, cells.length - 1)); }
+  }
+  /* Código equivocado: las casillas tiemblan y se vacían para escribirlo otra vez. */
+  function codeReset() {
+    var c = document.getElementById('apAcCode'), w = document.getElementById('auCode'), b = box.querySelector('[data-acct="verify"]'); if (!c || !w) return;
+    c.value = ''; if (b) b.disabled = true; w.classList.remove('is-bad'); void w.offsetWidth; w.classList.add('is-bad'); c.focus(); paintCode();
+  }
+  var resendT = 0;
+  function resendTimer() {
+    var el = document.getElementById('apResend'); if (!el) return;
+    var left = 30; clearInterval(resendT);
+    function paint() { el.textContent = left > 0 ? t('resend_in') + ' 0:' + (left < 10 ? '0' : '') + left : t('resend'); el.disabled = left > 0; }
+    paint();
+    resendT = setInterval(function () { if (!el.isConnected) { clearInterval(resendT); return; } left--; paint(); if (left <= 0) clearInterval(resendT); }, 1000);
   }
   var DIETS = [['', 'd_none'], ['vegetariana', 'd_veg'], ['vegana', 'd_vegan'], ['pescetariana', 'd_pesc'], ['sin_gluten', 'd_gf'], ['sin_lactosa', 'd_lf'], ['keto', 'd_keto']];
   var GENDERS = [['', 'pick'], ['masculino', 'g_m'], ['femenino', 'g_f'], ['otro', 'g_o'], ['no_decir', 'g_n']];
@@ -313,7 +303,7 @@
   }
   function helpBlock() { return '<div class="ap-help"><h4>' + esc(t('help_h')) + '</h4><p class="ap-meta">' + esc(t('help_p')) + '</p><div class="ap-help-row">' + helpLinks('') + '</div></div>'; }
   function loadOrders() {
-    rest('GET', '/rest/v1/app_orders?select=id,ref,mode,table_name,status,payment_status,total_cents,refunded_cents,created_at,paid_at,app_order_items(name,qty,variant,extras)&customer_id=eq.' + encodeURIComponent((S && S.user && S.user.id) || '00000000-0000-0000-0000-000000000000') + '&payment_status=in.(paid,table,refunded)&order=created_at.desc&limit=30')
+    rest('GET', '/rest/v1/app_orders?select=id,ref,mode,table_name,pickup_at,status,payment_status,total_cents,refunded_cents,created_at,paid_at,app_order_items(name,qty,variant,extras)&customer_id=eq.' + encodeURIComponent((S && S.user && S.user.id) || '00000000-0000-0000-0000-000000000000') + '&payment_status=in.(paid,table,refunded)&order=created_at.desc&limit=30')
       .then(function (rows) {
         var el = document.getElementById('apOrders'); if (!el) return;
         if (!rows || !rows.length) { el.innerHTML = '<p class="ap-meta">' + esc(t('orders_none')) + '</p>' + helpBlock(); return; }
@@ -321,7 +311,7 @@
         el.innerHTML = rows.map(function (o) {
           var items = (o.app_order_items || []).map(function (l) { return l.qty + '× ' + esc(l.name) + (l.variant ? ' (' + esc(l.variant) + ')' : ''); }).join(', ');
           var rf = Number(o.refunded_cents || 0), st = o.payment_status === 'refunded' ? t('o_refunded') : (rf > 0 ? t('o_refunded_part') + ' ' + money(rf) : (o.payment_status === 'table' ? t('o_paytable') : (t('o_st_' + o.status) || o.status)));
-          var where = o.mode === 'mesa' ? t('o_mesa') + ' ' + esc(o.table_name || '') : t('o_pick');
+          var where = o.mode === 'mesa' ? t('o_mesa') + ' ' + esc(o.table_name || '') : t('o_pick') + (o.pickup_at ? ' · ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(o.pickup_at)) : '');
           var chip = o.payment_status === 'refunded' || rf > 0 ? ' is-ref' : (o.payment_status === 'table' ? ' is-table' : '');
           return '<div class="ap-order"><p class="ap-order-top"><b>' + esc(o.ref) + '</b><span>' + money(o.total_cents) + '</span></p><p class="ap-meta">' + esc(fmt.format(new Date(o.paid_at || o.created_at))) + ' · ' + where + '</p><p class="ap-chips"><span class="ap-chip' + chip + '">' + esc(st) + '</span></p><p class="ap-order-items">' + items + '</p><p class="ap-order-help"><span>' + esc(t('help_order')) + ':</span> ' + helpLinks(o.ref) + '</p></div>';
         }).join('') + helpBlock();
@@ -348,21 +338,23 @@
     var a = el.dataset.acct;
     if (a === 'close') { if (dlg.open) dlg.close(); after = null; }
     else if (a === 'guest') { viewGuest(); }
-    else if (a === 'addmail') { readDraft(); state.keep = true; state.email = ''; viewLogin(); }
+    else if (a === 'addmail') { readDraft(); state.keep = true; state.email = ''; state.emailStep = true; viewLogin(); }
     else if (a === 'guestback') { viewLogin(); }
+    else if (a === 'emailstep') { state.emailStep = true; viewLogin(); }
+    else if (a === 'loginback') { state.emailStep = false; viewLogin(); }
     else if (a === 'guestgo') { guestGo(el); }
     else if (a === 'send' || a === 'resend') {
       var em = a === 'send' ? ((document.getElementById('apAcEmail') || {}).value || '').trim().toLowerCase() : state.email;
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg(t('err_email')); return; }
+      if (!MAIL_RE.test(em)) { msg(t('err_email')); return; }
       state.email = em; busy(el, true);
-      api('/auth/v1/otp', { email: em, create_user: true, data: { app: 'roce-app' } }).then(function () { if (a === 'send') viewCode(); else msg(t('sent'), true); busy(el, false); })
+      api('/auth/v1/otp', { email: em, create_user: true, data: { app: 'roce-app' } }).then(function () { busy(el, false); if (!el.isConnected || !dlg.open) return; if (a === 'send') viewCode(); else { msg(t('sent'), true); resendTimer(); } })
         .catch(function (x) { msg(x.status === undefined ? t('err_net') : t('err_send')); busy(el, false); });
     }
-    else if (a === 'other') viewLogin();
+    else if (a === 'other') { state.emailStep = true; viewLogin(); }
     else if (a === 'verify') {
-      var c = ((document.getElementById('apAcCode') || {}).value || '').replace(/\D/g, ''); if (c.length < 6) { msg(t('err_code')); return; } busy(el, true);
+      var c = ((document.getElementById('apAcCode') || {}).value || '').replace(/\D/g, ''); if (c.length < CODE_LEN) { msg(t('err_code')); return; } busy(el, true); msg(t('checking'), true);
       api('/auth/v1/verify', { type: 'email', email: state.email, token: c }).then(function (r) { S = fromTokens(r); store(S); busy(el, false); return afterLogin(); })
-        .catch(function (x) { msg(x.status === undefined ? t('err_net') : t('err_code')); busy(el, false); });
+        .catch(function (x) { msg(x.status === undefined ? t('err_net') : t('err_code')); busy(el, false); if (x.status !== undefined) codeReset(); });
     }
     else if (a === 'save') {
       readDraft(); var d = draft || {};
@@ -396,8 +388,10 @@
       else { draft = draft || { allergies: [] }; draft.avatar = out; backFromCrop(); }   // cliente sin perfil todavía: se guarda con el perfil
     }
     else if (a === 'logout') { S = null; profile = null; store(null); if (dlg.open) dlg.close(); paintEntry(); }
-    else if (a === 'google') { location.href = B.url + '/auth/v1/authorize?provider=google' + '&redirect_to=' + encodeURIComponent(location.origin + '/'); }
+    else if (a === 'google') { busy(el, true); try { if (after) sessionStorage.setItem('roce_after_login', 'cart'); } catch (x) {} location.href = B.url + '/auth/v1/authorize?provider=google' + '&redirect_to=' + encodeURIComponent(location.origin + '/'); }
   });
+
+  window.addEventListener('pageshow', function () { busy(box.querySelector('[data-acct="google"]'), false); });
 
   /* ── Entrada en el menú (Entrar / Mi cuenta) ── */
   /* Foto de perfil: el cliente la guarda como imagen cuadrada pequeña (JPEG) en su perfil. Sin foto, el círculo lleva su inicial. */
@@ -405,6 +399,11 @@
   function avInner(src, ini) { return src ? '<img src="' + esc(src) + '" alt="">' : esc(ini); }
   function initialOf(name) { return name ? String(name).trim().charAt(0).toUpperCase() : '·'; }
   var ICON_USER = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.6 3.9-5.4 7.5-5.4s6.6 1.8 7.5 5.4"/></svg>';
+  /* Foto de la cuenta de Google (viene dentro del propio identificador de sesión); solo se usa si no ha subido una foto suya. */
+  function googlePhoto() {
+    var m = (S && jwtData(S.access_token).user_metadata) || {}, u = String(m.avatar_url || m.picture || '');
+    return /^https:\/\/[a-z0-9.-]+\.googleusercontent\.com\//i.test(u) ? u : '';
+  }
   function paintEntry() {
     var b = document.getElementById('apAcctBtn');
     var label = S ? t('acct') + ((profile && profile.name) ? ' · ' + profile.name : '') : t('login');
@@ -412,7 +411,11 @@
     var h = document.getElementById('apHdrAcct');
     if (h) {
       var ini = S && profile && profile.name ? String(profile.name).trim().charAt(0).toUpperCase() : '';
-      h.innerHTML = S && profile && profile.avatar ? '<i class="ap-ini has-img"><img src="' + esc(profile.avatar) + '" alt=""></i>' : (ini ? '<i class="ap-ini">' + esc(ini) + '</i>' : ICON_USER); h.setAttribute('aria-label', label); h.title = label; h.hidden = !!(S && S.anon);   /* el icono del perfil solo existe con cuenta: quien pide como invitado no lo ve */ h.classList.toggle('is-in', !!S); h.classList.toggle('has-photo', !!(S && profile && profile.avatar));
+      var photo = S && !S.anon ? ((profile && profile.avatar) || googlePhoto()) : '';
+      if (!ini && S && S.user && S.user.email) ini = S.user.email.charAt(0).toUpperCase();
+      var plain = ini ? '<i class="ap-ini">' + esc(ini) + '</i>' : ICON_USER;
+      h.innerHTML = photo ? '<i class="ap-ini has-img"><img src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer"></i>' : plain;
+      var im = h.querySelector('img'); if (im) im.addEventListener('error', function () { h.innerHTML = plain; h.classList.remove('has-photo'); }); h.setAttribute('aria-label', label); h.title = label; h.hidden = !!(S && S.anon);   /* el icono del perfil solo existe con cuenta: quien pide como invitado no lo ve */ h.classList.toggle('is-in', !!S); h.classList.toggle('has-photo', !!photo);
     }
   }
   function ensureEntry() {
@@ -430,13 +433,19 @@
   ensureEntry();
 
   /* ── API pública para el resto de la app ── */
-  function open() { if (S) { viewAccount(); getProfile().then(viewAccount).catch(function () {}); } else viewLogin(); }
+  function open() { if (S) { viewAccount(); getProfile().then(viewAccount).catch(function () {}); } else { state.emailStep = false; viewLogin(); } }
   function requireLogin(cb) {
     session().then(function (s) {
-      if (!s) { after = cb; state.email = ''; viewLogin(); return; }
+      if (!s) { after = cb; state.email = ''; state.emailStep = false; viewLogin(); return; }
       getProfile().then(function (p) { if (!p || !p.name || (!p.phone && !(S && S.anon))) { after = cb; draft = null; if (S && S.anon) viewGuest(); else viewProfile(); } else { paintEntry(); cb(); } }).catch(function () { after = cb; viewProfile(); });
     });
   }
   window.ROCE_ACCT = { open: open, require: requireLogin, session: session, rest: rest, loggedIn: function () { return !!S; }, allergies: function () { return (profile && profile.allergies) ? profile.allergies.slice() : []; } };
-  if (S) getProfile().then(paintEntry).catch(function () {});
+  /* Al volver de Google: si estaba pidiendo, se reabre el pedido; si faltan datos en el perfil, se piden como con el email. */
+  if (back === 'ok') {
+    var toCart = false; try { toCart = sessionStorage.getItem('roce_after_login') === 'cart'; sessionStorage.removeItem('roce_after_login'); } catch (e) {}
+    if (toCart) after = function () { var c = document.getElementById('apCartOpen'); if (c) c.click(); };
+    paintEntry(); setTimeout(function () { afterLogin(); }, 600);
+  } else if (back === 'error') { state.emailStep = false; setTimeout(function () { viewLogin(); msg(t('err_google')); }, 600); }
+  else if (S) getProfile().then(paintEntry).catch(function () {});
 })();

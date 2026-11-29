@@ -16,7 +16,7 @@
   }
   function ready() {
     var pg = document.getElementById('pg-kitchen'), menu = document.getElementById('cvMenu');
-    return MQ.matches && pg && !pg.hidden && menu && menu.hidden && !document.querySelector('dialog[open]');
+    return MQ.matches && pg && !pg.hidden && menu && menu.hidden && !document.querySelector('dialog[open]') && !document.getElementById('apGate');
   }
   function show() {
     if (shown || !ready()) return; shown = true;
@@ -26,8 +26,9 @@
       '<button type="button" class="ap-tour-ok">' + x.ok + '</button>';
     document.body.appendChild(el);
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-on'); }); });
-    el.addEventListener('click', done);
-    ['touchstart', 'wheel'].forEach(function (ev) { window.addEventListener(ev, function once() { window.removeEventListener(ev, once); if (shown) done(); }, { passive: true }); });
+    el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); done(); });
+    /* Tocar fuera del aviso lo cierra. Los toques SOBRE el aviso no: si se quitara al apoyar el dedo, la pulsación caería en el plato de detrás. */
+    ['touchstart', 'wheel'].forEach(function (ev) { window.addEventListener(ev, function once(e) { if (el.contains(e.target)) return; window.removeEventListener(ev, once); if (shown) done(); }, { passive: true }); });
     auto = setTimeout(done, 12000);
   }
   function check() { clearTimeout(timer); if (shown) return; timer = setTimeout(show, 1200); }

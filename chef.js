@@ -445,7 +445,7 @@
       return '<div class="ah-tiles">' + l.map(function (x, i) { return '<div><b>' + nm(v[i]) + (x[1] ? '<small> ' + x[1] + '</small>' : '') + '</b><span>' + x[0] + '</span></div>'; }).join('') + '</div>';
     }
     function back() { return '<button type="button" class="ah-back" data-back>← ' + esc(t('edit')) + '</button>'; }
-    function closedLine() { var el = document.querySelector('#apClosed:not([hidden]) b'); return el ? '<p class="ah-closed">' + esc(el.textContent) + '</p>' : ''; }
+    function closedLine() { var el = document.querySelector('#apClosed:not([hidden])'); return el && el.dataset.short ? '<p class="ah-closed">' + esc(el.dataset.short) + '</p>' : ''; }
     function planView() {
       var R = st.result;
       var h = back() + '<h2 id="cvChefTitle">' + esc(t('res_h')) + '</h2>';
