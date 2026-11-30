@@ -595,14 +595,14 @@
     es: { step: 'Paso {n} de 3', back: 'Volver', next: 'Continuar', total: 'TOTAL', pay_table: 'en la mesa', close: 'Cerrar', cart_h: 'Tu pedido', when_h: '¿Cuándo lo recoges?', how_h: '¿Cómo pagas?', ok_h: '¿Todo bien?', more: 'Seguir pidiendo', see: 'Ver la carta', none_btn: 'Ahora no se puede pedir',
       t_pick: 'PARA RECOGER', t_table: 'MESA', r_when: 'Recogida', r_pay: 'Pago', r_party: 'Personas', pay_card: 'tarjeta', 
       today: 'Hoy', tomorrow: 'Mañana', asap: 'Lo antes posible', lim: 'Lo que llevas se recoge hasta las {h}.', gone: 'Ya no quedan horas para lo que llevas. Quita la comida de brunch o prueba mañana.',
-      next_h: 'Ya hemos cerrado por hoy', next_p: 'Elige tu hora para mañana, {d}.', early_h: 'Abrimos a las 9:00', early_p: 'Elige tu hora para hoy.', pay: 'Pagar {m}', send: 'Enviar a cocina',
+      next_h: 'Ya hemos cerrado por hoy', off_h: 'Hoy estamos cerrados', next_p: 'Elige tu hora para mañana, {d}.', early_h: 'Abrimos a las 9:00', early_p: 'Elige tu hora para hoy.', pay: 'Pagar {m}', send: 'Enviar a cocina',
       go: 'Te llevamos al pago en', go_t: 'Lo enviamos a cocina en', secs: 's', now: 'Pagar ya', now_t: 'Enviar ya', cancel: 'Cancelar',
       pn_tm_h: 'Pide para mañana', pn_td_h: 'Pide ya para hoy', pn_can_p: 'Elige lo que quieras y a qué hora lo recoges.', pn_none_h: 'Ahora no se puede pedir', pn_none_p: 'Mientras, echa un ojo a la carta.',
       short_tm: 'Puedes pedir para recoger mañana.', short_td: 'Puedes pedir para recoger hoy desde las 9:30.', short_none: 'Ahora no se puede pedir.' },
     en: { step: 'Step {n} of 3', back: 'Back', next: 'Continue', total: 'TOTAL', pay_table: 'at the table', close: 'Close', cart_h: 'Your order', when_h: 'When will you collect it?', how_h: 'How will you pay?', ok_h: 'All good?', more: 'Keep ordering', see: 'See the menu', none_btn: 'Ordering is closed',
       t_pick: 'PICKUP', t_table: 'TABLE', r_when: 'Pickup', r_pay: 'Payment', r_party: 'People', pay_card: 'card', 
       today: 'Today', tomorrow: 'Tomorrow', asap: 'As soon as possible', lim: 'What you have can be collected until {h}.', gone: 'There are no times left for your order. Remove the brunch food or try tomorrow.',
-      next_h: 'We have closed for today', next_p: 'Choose your time for tomorrow, {d}.', early_h: 'We open at 9:00', early_p: 'Choose your time for today.', pay: 'Pay {m}', send: 'Send to the kitchen',
+      next_h: 'We have closed for today', off_h: 'We are closed today', next_p: 'Choose your time for tomorrow, {d}.', early_h: 'We open at 9:00', early_p: 'Choose your time for today.', pay: 'Pay {m}', send: 'Send to the kitchen',
       go: 'Taking you to payment in', go_t: 'Sending to the kitchen in', secs: 's', now: 'Pay now', now_t: 'Send now', cancel: 'Cancel',
       pn_tm_h: 'Order for tomorrow', pn_td_h: 'Order now for today', pn_can_p: 'Pick what you like and when you will collect it.', pn_none_h: 'Ordering is closed', pn_none_p: 'Have a look at the menu in the meantime.',
       short_tm: 'You can order for pickup tomorrow.', short_td: 'You can order for pickup today from 9:30.', short_none: 'Ordering is closed right now.' }
@@ -682,7 +682,7 @@
     }
     var o = checkPick();
     var chip = function (v, label, wide) { return '<button type="button" class="ck-chip' + (wide ? ' is-wide' : '') + (S.pickup === v ? ' is-on' : '') + '" data-slot="' + v + '" aria-pressed="' + (S.pickup === v) + '">' + label + '</button>'; };
-    var info = o.next && o.slots.length ? [ck('next_h'), ck('next_p').replace('{d}', dayName(o.day))] : !o.next && !o.asap && !storeOpen() && o.slots.length ? [ck('early_h'), ck('early_p')] : null;
+    var info = o.next && o.slots.length ? [ck(toMin(nowHM()) < 1170 ? 'off_h' : 'next_h'), ck('next_p').replace('{d}', dayName(o.day))] : !o.next && !o.asap && !storeOpen() && o.slots.length ? [ck('early_h'), ck('early_p')] : null;
     ckSheet(ckHead(2, '1', ck('when_h')) + (info ? '<div class="ck-info"><b>' + info[0] + '</b><span>' + info[1] + '</span></div>' : '') +
       (o.asap || o.slots.length ? '<div class="ck-grid">' + (o.asap ? chip('', ck('asap'), true) : '') + o.slots.map(function (m) { return chip(slotValue(o.day, m), toHM(m)); }).join('') + '</div>' +
         (o.limit < 1200 ? '<p class="ck-note">' + ck('lim').replace('{h}', toHM(o.limit)) + '</p>' : '') : '<p class="ck-note">' + ck('gone') + '</p>'),
