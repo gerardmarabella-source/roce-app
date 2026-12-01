@@ -1129,8 +1129,15 @@ html.ap-gate-on, html.ap-gate-on body { overflow: hidden; }
 
 /* Plato: cantidad, venta cruzada y avisos */
 #apDlg .ap-qty { gap: 0.4rem; }
-#apDlg .ap-qty button { border: 0; border-radius: 50%; background: #fff; }
-#apDlg .cv-fs .ap-qty button, #apDlg .ap-mix-row .ap-qty button { background: var(--soft); }
+#apDlg .ap-qty button { border: 0; border-radius: 50%; background-color: #fff; }
+#apDlg .cv-fs .ap-qty button, #apDlg .ap-mix-row .ap-qty button { background-color: var(--soft); }
+/* «Por ración» y «Alérgenos»: cada uno en su bloque, sin las rayas antiguas */
+#apDlg .ap-nutb { margin: 0.6rem 0; padding: 0.9rem 0.6rem 1rem; border: 0; border-radius: 1.1rem; background: #fff; }
+#apDlg .ap-nutb h3 { padding: 0 0.4rem; font-size: 1rem; font-weight: 700; }
+#apDlg .ap-nutb p.ap-nutn { padding: 0 0.4rem; }
+#apDlg .ap-nutr div + div { border-left-color: var(--paper-bg); }
+#apDlg .cv-fs:has(> .ap-fold) { margin: 0.6rem 0; padding: 0 1rem; }
+#apDlg .cv-fs > .ap-fold { min-height: 3.4rem; border: 0; font-size: 1rem; font-weight: 700; }
 #apDlg .ap-xs { border: 0; border-radius: 1.1rem; background: #fff; }
 #apDlg .ap-warn, #apDlg .ap-pair-row, #apDlg .ap-pall-r { border: 0; border-radius: 1.1rem; background: #fff; }
 #apDlg .ap-pair-row, #apDlg .ap-pall-r { margin-bottom: 0.5rem; padding: 0.8rem 0.9rem; }
