@@ -154,7 +154,20 @@ window.CARTA = {
         }
       ]
     },
-    { id: 'bakery', color: 'kraft', soon: true, title: { es: 'Horno', en: 'Bakery' }, desc: { es: 'Bollería, dulces y horno.', en: 'Pastries, sweets and bakery.' }, groups: [] }
+    { id: 'bakery', color: 'kraft', title: { es: 'Horno', en: 'Bakery' }, desc: { es: 'Bollería, dulces y horno.', en: 'Pastries, sweets and bakery.' }, groups: [{
+      title: { es: 'Horno', en: 'Bakery' },
+      blocks: [
+        { key: 'Horno', title: { es: 'Boulangerie & Pâtisserie', en: 'Boulangerie & Pâtisserie' }, compact: true, hideCode: true, alPending: true, items: [
+          { name: 'Cookie de avena y pasas', price: 3.2 },
+          { name: 'Cookie de chocolate negro, AOVE y chispas de chocolate blanco', price: 3.2 },
+          { name: 'Croissant de mantequilla', price: 2.9 },
+          { name: 'Pan de chocolate', price: 3.2 },
+          { name: 'Mini pizza margarita', price: 3.5 },
+          { name: 'Empanadilla integral de espinacas y mozzarella', price: 4.2 },
+          { name: 'Empanadilla de atún y tomate', price: 4.2 }
+        ] }
+      ]
+    }] }
   ]
 };
 
