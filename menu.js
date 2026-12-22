@@ -352,7 +352,7 @@ window.CARTA = {
 
 /* BRUNCH (27-11-2026): en la app solo está la comida de la carta de brunch. Lo demás sigue escrito arriba, oculto:
    apartados enteros en HIDDEN_BLOCKS y platos sueltos («Apartado|Plato») en HIDDEN_ITEMS. Para volver a enseñarlo, se quita de la lista.
-   Las horas (hasta las 12:30) están en order.js (RULES) y en la base de datos. */
+   Las horas (hasta las 13:00) están en order.js (RULES) y en la base de datos. */
 (function () {
   var HIDDEN_BLOCKS = ['Starters', 'Acompañamientos'];
   var HIDDEN_ITEMS = ['Pokes|Forest Walk', 'Platos ROCE|Primitive Chicken', 'Platos ROCE|Citric Nordic', 'Platos ROCE|Muuuuuucho Beef'];
